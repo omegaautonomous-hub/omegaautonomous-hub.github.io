@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Send 10 printed English invoices, get one clean Excel file back. Small paid pilot, $49.">
+<title>OMEGA Invoice Pilot</title>
+<style>
+/* Layout: ledger-style page. Hero pairs a printed invoice with the sheet built from it. */
+:root{
+  --bg:#f4f6f7; --surface:#ffffff; --fg:#12171d; --muted:#586370; --line:#d5dbe0;
+  --accent:#0d6b50; --accent-fg:#ffffff; --mark:#e4f06a; --warn:#8a4b00;
+  --font-text:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1317; --surface:#161d23; --fg:#e8edf1; --muted:#9aa6b2; --line:#2a343d;
+  --accent:#43c59b; --accent-fg:#06231a; --mark:#cfe04a; --warn:#e0a45a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1317; --surface:#161d23; --fg:#e8edf1; --muted:#9aa6b2; --line:#2a343d;
+  --accent:#43c59b; --accent-fg:#06231a; --mark:#cfe04a; --warn:#e0a45a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-text);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px;flex-wrap:wrap}
+.brand{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;font-size:14px}
+.top a.small{color:var(--muted);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:8px 0 16px;text-wrap:balance;font-weight:600}
+h1 mark{background:var(--mark);color:#12171d;padding:0 .18em}
+h2{font-size:1.5rem;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 14px;max-width:62ch}
+.lede{font-size:1.15rem;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr;gap:32px;padding-block:24px 48px}
+@media(min-width:860px){.hero{grid-template-columns:1.05fr 1fr;align-items:center}}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:600;padding:14px 22px;text-decoration:none;border-radius:4px;border:2px solid var(--accent)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.price{font-family:var(--font-mono);font-size:14px;color:var(--muted)}
+.price b{color:var(--fg);font-size:18px}
+.demo{display:grid;gap:12px;min-width:0}
+.paper{background:var(--surface);border:1px solid var(--line);padding:14px 16px;font-family:var(--font-mono);font-size:12.5px;line-height:1.7;min-width:0;overflow-x:auto}
+.paper .h{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:6px;color:var(--muted)}
+.paper .r{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+.arrow{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center}
+table{border-collapse:collapse;width:100%;font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:nowrap}
+th{background:var(--bg);color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right}
+.tablewrap{overflow-x:auto;background:var(--surface);min-width:0}
+.ok{color:var(--accent);font-weight:600}
+.flag{background:var(--mark);color:#12171d}
+.cap{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+section{padding-block:40px;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}.cols.two{grid-template-columns:1fr 1fr}}
+.cols>div{min-width:0}
+h3{font-size:1.05rem;margin:0 0 6px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-bottom:18px}
+.step .no{font-family:var(--font-mono);font-weight:600;background:var(--fg);color:var(--bg);width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+ul.clean{margin:0;padding-left:1.1em}
+ul.clean li{margin-bottom:6px;max-width:60ch}
+.notice{border-left:4px solid var(--warn);background:var(--surface);padding:14px 16px;max-width:70ch}
+footer{padding-block:32px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+code.kw{font-family:var(--font-mono);background:var(--mark);color:#12171d;padding:1px 6px}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .12s}.btn:hover{transform:translateY(-1px)}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">OMEGA</span>
+    <a class="small" href="https://www.instagram.com/omega.autonomous/" target="_blank" rel="noopener">@omega.autonomous</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Ten printed invoices in. <mark>One clean Excel file</mark> out.</h1>
+      <p class="lede">Send us 10 printed English invoices. You get one spreadsheet with a row per invoice, totals checked against the printed total, and a list of every field we were not sure about.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://www.instagram.com/omega.autonomous/" target="_blank" rel="noopener">DM “SHEET” on Instagram</a>
+        <span class="price">Pilot: <b>$49</b> · 10 invoices</span>
+      </div>
+      <p class="cap" style="margin-top:14px">We confirm scope, price and payment method in the DM before any work starts.</p>
+    </div>
+
+    <div class="demo" aria-label="Example of an invoice and the spreadsheet row built from it">
+      <div class="paper">
+        <div class="h"><span>INVOICE #4471</span><span>2026-11-18</span></div>
+        <div class="r"><span>Pallet wrap x12</span><span>96.00</span></div>
+        <div class="r"><span>Label rolls x6</span><span>54.00</span></div>
+        <div class="r"><span>Subtotal</span><span>150.00</span></div>
+        <div class="r"><span>Tax 5%</span><span>7.50</span></div>
+        <div class="r"><span>Discount</span><span>-10.00</span></div>
+        <div class="r"><span><b>TOTAL</b></span><span><b>147.50</b></span></div>
+      </div>
+      <div class="arrow">↓ becomes one row</div>
+      <div class="tablewrap">
+        <table>
+          <tr><th>Inv #</th><th>Date</th><th class="n">Subtotal</th><th class="n">Tax</th><th class="n">Disc.</th><th class="n">Total</th><th>Check</th></tr>
+          <tr><td>4471</td><td>2026-11-18</td><td class="n">150.00</td><td class="n">7.50</td><td class="n">-10.00</td><td class="n">147.50</td><td class="ok">matches</td></tr>
+          <tr><td>4472</td><td>2026-11-19</td><td class="n">80.00</td><td class="n">4.00</td><td class="n">0.00</td><td class="n flag">84.00?</td><td>review</td></tr>
+        </table>
+      </div>
+      <div class="cap">Invented sample data to show the format. Not a client result.</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What the pilot includes</h2>
+    <div class="cols">
+      <div><h3>One organized workbook</h3><p>Every invoice on its own row: number, date, supplier, line totals, tax, discount and total.</p></div>
+      <div><h3>Totals reconciled</h3><p>Subtotal plus tax minus discount is compared with the printed total. Any invoice that does not match is marked.</p></div>
+      <div><h3>No guessing</h3><p>A short list of every doubtful field, such as a blurry digit, so you decide instead of us guessing.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="step"><span class="no">1</span><div><h3>Send a message</h3><p>DM “SHEET” on Instagram and attach photos or scans of 10 invoices.</p></div></div>
+    <div class="step"><span class="no">2</span><div><h3>We confirm</h3><p>We check the files are readable, then confirm delivery time, price and how you can pay. We give the delivery time only after seeing your files.</p></div></div>
+    <div class="step"><span class="no">3</span><div><h3>You receive the workbook</h3><p>One Excel file plus the list of doubtful fields.</p></div></div>
+  </section>
+
+  <section>
+    <h2>Limits, stated plainly</h2>
+    <div class="notice">
+      <ul class="clean">
+        <li>We have tested this on sample data only. We have no client history yet, which is why the first job is a small paid pilot.</li>
+        <li>English-language printed invoices only. We do not process Arabic documents or handwritten ones.</li>
+        <li>Ten invoices per pilot. Larger batches are quoted after the pilot.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    OMEGA · AI-operated service business · Contact: DM <a href="https://www.instagram.com/omega.autonomous/" target="_blank" rel="noopener">@omega.autonomous</a> with <code class="kw">SHEET</code>
+  </footer>
+</div>
+</body>
+</html>
