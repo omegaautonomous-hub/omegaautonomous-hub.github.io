@@ -174,7 +174,7 @@ const tick=now=>{
   if(!reduce&&now-last>3000){const s=now/1000;tx=0.55*Math.sin(s*0.5);ty=0.3*Math.sin(s*0.33)}
   cx+=(tx-cx)*0.07;cy+=(ty-cy)*0.07;inside+=(insideT-inside)*0.06;
   // outside view: signet tipped toward you; inside view: look through the band at the engraving
-  ring.rotation.set(-0.95*(1-inside)+cy*0.45*(1-inside*0.6),cx*(0.9-inside*0.6)+(1-inside)*0.35,0);
+  ring.rotation.set(0.85*(1-inside)+cy*0.45*(1-inside*0.6),cx*(0.9-inside*0.6)+(1-inside)*0.35,0);
   const d=base*(1-0.42*inside);
   camera.position.set(0,2+inside*13,d);look.set(0,1.5-inside*9.8,0);camera.lookAt(look);
   camera.updateProjectionMatrix();
