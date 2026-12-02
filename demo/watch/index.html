@@ -1,0 +1,210 @@
+<title>Halcyon Dial Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a quiet jeweller's counter at night
+   IDEA a watch under a moving lamp: the shopper holds the lamp
+   PICTURE a live 3D watch that tilts toward the cursor or finger while the sunburst dial throws its light bar
+   COLOUR near-black blue ground, brushed steel, dial colour leads, one orange seconds accent
+   TYPE Archivo condensed 700 + Inter
+   LAYOUT laptop: watch stage 62% left, product panel right; phone: title, stage, controls */
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#12161d;--ink:#eef1f5;--soft:#9aa4b2;--line:#252c37;--accent:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);min-height:100%}
+.stage{position:relative;min-height:560px;background:radial-gradient(60% 55% at 50% 45%,#1f2733 0%,#0f131a 60%,var(--bg) 100%);touch-action:none;cursor:grab;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:14px;color:var(--soft);background:#0b0e13cc;border:1px solid var(--line);padding:8px 14px;border-radius:999px;white-space:nowrap;transition:opacity .6s}
+.hint.off{opacity:0}
+.readout{position:absolute;left:max(5vw,16px);top:24px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border-left:1px solid var(--line);padding-block:clamp(28px,5vw,64px);padding-left:clamp(20px,3vw,48px);padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+.maker{font-size:14px;color:var(--soft)}
+h1{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:750;font-size:clamp(36px,4.2vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.price{font-size:20px;font-weight:600;white-space:nowrap}
+.lede{color:#c9d0da;margin:0;max-width:34em}
+.label{font-size:14px;color:var(--soft);margin-bottom:10px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line);background:#0e1218;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.sw button i{width:26px;height:26px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px #ffffff30}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:#0e1218;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn[aria-pressed=true]{background:#1b3a2e;border-color:#3ddc97;color:#bff5dc}
+.btn.buy{background:var(--ink);color:#0b0e13;border-color:var(--ink)}
+.btn:focus-visible,.sw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-top:1px solid var(--line)}
+td:last-child{text-align:right;color:#c9d0da}
+.note{font-size:13px;color:var(--soft);margin:0}
+.toast{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--soft)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.stage{min-height:62svh}.panel{border-left:0;border-top:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px))}.top{order:-1}}
+@media(prefers-reduced-motion:reduce){.hint{transition:none}}
+</style>
+
+<div class="wrap">
+  <div class="stage" id="stage" aria-label="Interactive 3D watch. Move the pointer or drag to tilt it.">
+    <canvas id="c"></canvas>
+    <div class="readout" id="readout">Lamp 0° · Tilt 0°</div>
+    <div class="hint" id="hint">Move your cursor over the watch, or drag with a finger</div>
+    <div class="fallback" id="fb" hidden>This demo needs WebGL, which this browser has turned off.</div>
+  </div>
+  <aside class="panel">
+    <div class="maker">Halcyon Watch Co. · Concept demo</div>
+    <h1>Halcyon 38 Sunburst</h1>
+    <div class="price">$690</div>
+    <p class="lede">A sunburst dial only shows its colour when light crosses it. Tilt the watch and the light bar sweeps the dial, the same way it does on your wrist under a window.</p>
+    <div>
+      <div class="label">Dial colour</div>
+      <div class="sw" id="sw"></div>
+    </div>
+    <div>
+      <div class="label">Lume check</div>
+      <div class="row">
+        <button class="btn" id="lume" aria-pressed="false">See it in the dark</button>
+        <button class="btn" id="reset">Reset view</button>
+      </div>
+    </div>
+    <table>
+      <tr><td>Case</td><td>38 mm brushed steel</td></tr>
+      <tr><td>Thickness</td><td>10.4 mm</td></tr>
+      <tr><td>Dial</td><td>Sunburst, applied indices</td></tr>
+      <tr><td>Water resistance</td><td>100 m</td></tr>
+      <tr><td>Strap</td><td>20 mm leather</td></tr>
+    </table>
+    <div class="row"><button class="btn buy" id="buy">Add to cart</button></div>
+    <p class="toast" id="toast" aria-live="polite"></p>
+    <p class="note">Fictional watch, price and specs. Interactive product demo built by OMEGA MX with three.js; runs in any modern browser, mouse or touch, no app or plugin.</p>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const DIALS=[
+  {n:'Glacier',hex:'#2f6fb2',c:[0.16,0.40,0.74]},
+  {n:'Forest',hex:'#2e6b50',c:[0.15,0.42,0.28]},
+  {n:'Salmon',hex:'#e3a08a',c:[0.86,0.55,0.44]},
+  {n:'Graphite',hex:'#4a515c',c:[0.30,0.33,0.38]}
+];
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+const hint=document.getElementById('hint'),readout=document.getElementById('readout');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){document.getElementById('fb').hidden=false}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1,1,1000);
+
+// studio environment: dark room with three softboxes
+const env=new THREE.Scene();
+const room=new THREE.Mesh(new THREE.BoxGeometry(200,200,200),new THREE.MeshBasicMaterial({color:0x07090c,side:THREE.BackSide}));
+env.add(room);
+const box=(w,h,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)};
+box(90,40,-50,60,40,0xffffff);box(20,110,85,0,10,0xbfd3ff);box(120,12,0,-80,30,0x404850);box(60,60,0,0,95,0x2a3038);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(env,0.03).texture;
+
+const key=new THREE.DirectionalLight(0xffffff,1.4);scene.add(key);
+scene.add(new THREE.AmbientLight(0xffffff,0.12));
+
+const watch=new THREE.Group();scene.add(watch);
+const steel=new THREE.MeshStandardMaterial({color:0xd5dae1,metalness:1,roughness:0.3,envMapIntensity:1.6});
+const lugM=new THREE.MeshStandardMaterial({color:0x9aa3ae,metalness:1,roughness:0.42,envMapIntensity:1.1});
+const polish=new THREE.MeshStandardMaterial({color:0xeef1f5,metalness:1,roughness:0.07});
+const lathe=(pts,mat)=>{const g=new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),128);g.rotateX(Math.PI/2);const m=new THREE.Mesh(g,mat);watch.add(m);return m};
+lathe([[0,-5],[16,-5.2],[19,-4.4],[20.4,-2.2],[20.6,2.2],[19.8,3.5],[18.2,3.7]],steel);
+lathe([[18.1,3.6],[19.5,3.9],[19.4,5.0],[17.9,5.5],[17.3,5.1],[17.3,3.9]],polish);
+// lugs and crown
+[[-1,1],[1,1],[-1,-1],[1,-1]].forEach(([sx,sy])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.9,9.5,24),lugM);l.position.set(sx*9.2,sy*20.2,-0.9);l.rotation.x=sy*0.18;watch.add(l)});
+const crown=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,3.2,32),polish);crown.rotation.z=Math.PI/2;crown.position.set(22.1,0,0.4);watch.add(crown);
+// strap
+const leather=new THREE.MeshStandardMaterial({color:0x0d0603,roughness:0.9,metalness:0,envMapIntensity:0.18});
+[1,-1].forEach(s=>{const st=new THREE.Mesh(new THREE.BoxGeometry(16.4,46,3.2),leather);st.position.set(0,s*45,-1.6);st.rotation.x=s*0.16;watch.add(st)});
+
+// sunburst dial: radial brushing makes a light bar that follows the lamp
+const dialU={uColor:{value:new THREE.Vector3(...DIALS[0].c)},uLight:{value:new THREE.Vector2(0.3,0.8)},uGain:{value:1},uLume:{value:0}};
+const dial=new THREE.Mesh(new THREE.CircleGeometry(17.6,128),new THREE.ShaderMaterial({uniforms:dialU,toneMapped:false,
+vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+fragmentShader:`uniform vec3 uColor;uniform vec2 uLight;uniform float uGain;uniform float uLume;varying vec2 vP;
+float h(float n){return fract(sin(n*12.9898)*43758.5453);}
+void main(){vec2 p=vP/17.6;float r=length(p);vec2 d=p/max(r,1e-4);float a=atan(p.y,p.x);
+float g=h(floor(a*1400.0));float g2=h(floor(a*350.0)+7.0);
+vec2 L=normalize(uLight+vec2(1e-4));float al=abs(dot(d,L));
+float bar=pow(al,22.0)*(0.6+0.4*g);float core=pow(al,140.0);
+vec3 c=uColor*(0.42+0.10*g+0.06*g2)+uColor*1.5*bar*uGain+vec3(0.9)*0.35*core*uGain;
+c*=mix(1.0,0.62,smoothstep(0.78,1.0,r));c*=mix(1.0,0.86,smoothstep(0.0,0.12,0.12-r));
+c*=1.0-0.88*uLume;gl_FragColor=vec4(c,1.0);}`}));
+dial.position.z=3.9;watch.add(dial);
+
+// printed text and minute track
+const tc=document.createElement('canvas');tc.width=tc.height=1024;const x=tc.getContext('2d');
+x.fillStyle='#f2f4f7';x.textAlign='center';x.font='600 54px Archivo, Inter, sans-serif';x.fillText('HALCYON',512,350);
+x.font='500 30px Inter, sans-serif';x.globalAlpha=.85;x.fillText('AUTOMATIC',512,690);x.fillText('100 M',512,732);
+x.globalAlpha=.9;x.translate(512,512);for(let i=0;i<60;i++){x.save();x.rotate(i*Math.PI/30);x.fillRect(-1.6,-500,3.2,i%5?20:30);x.restore()}
+const tex=new THREE.CanvasTexture(tc);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
+const print=new THREE.Mesh(new THREE.PlaneGeometry(35.2,35.2),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
+print.position.z=3.95;watch.add(print);
+
+// applied indices with lume
+const lumeM=new THREE.MeshStandardMaterial({color:0xeef0e6,roughness:0.6,emissive:0x2bff8f,emissiveIntensity:0});
+for(let i=0;i<12;i++){const a=i*Math.PI/6,R=13.6;
+  [i?0:-1.1,i?null:1.1].forEach(off=>{if(off===null)return;const ix=new THREE.Group();
+    const b=new THREE.Mesh(new THREE.BoxGeometry(1.5,i%3?3.4:4.4,0.7),polish);ix.add(b);
+    const lm=new THREE.Mesh(new THREE.BoxGeometry(0.7,i%3?2.4:3.4,0.2),lumeM);lm.position.z=0.42;ix.add(lm);
+    ix.position.set(Math.sin(a)*R+off*Math.cos(a),Math.cos(a)*R-off*Math.sin(a),4.3);ix.rotation.z=-a;watch.add(ix)});}
+// hands
+const hand=(w,l,z,mat,lum)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(w,l,0.35),mat);b.position.y=l/2-1.6;g.add(b);
+  if(lum){const m=new THREE.Mesh(new THREE.BoxGeometry(w*0.45,l*0.6,0.1),lumeM);m.position.set(0,l*0.58-1.6,0.22);g.add(m)}g.position.z=z;watch.add(g);return g};
+const hH=hand(1.6,9.5,4.8,polish,true),hM=hand(1.2,14.2,5.1,polish,true);
+const secM=new THREE.MeshStandardMaterial({color:0xff7a1a,roughness:0.4,metalness:0.2});
+const hS=hand(0.35,17,5.4,secM,false);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.9,0.9,0.8,24),polish);cap.rotation.x=Math.PI/2;cap.position.z=5.7;watch.add(cap);
+// crystal reflections
+const glass=new THREE.Mesh(new THREE.CircleGeometry(17.4,96),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0.02,transparent:true,opacity:0.14,clearcoat:1,envMapIntensity:2.2,depthWrite:false}));
+glass.position.z=5.6;watch.add(glass);
+
+// interaction
+let tx=0,ty=0,cx=0,cy=0,last=-1e9,touched=false;
+const setFrom=e=>{const r=stage.getBoundingClientRect();tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1));ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height)*2-1));last=performance.now();if(!touched){touched=true;hint.classList.add('off')}};
+stage.addEventListener('pointermove',setFrom);
+stage.addEventListener('pointerdown',e=>{setFrom(e);try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){tx=0;ty=0}});
+document.getElementById('reset').onclick=()=>{tx=ty=0;last=performance.now()};
+
+const sw=document.getElementById('sw');
+sw.innerHTML=DIALS.map((d,i)=>`<button aria-pressed="${!i}" data-i="${i}"><i style="background:radial-gradient(circle at 35% 30%,#fff6,${d.hex} 55%)"></i>${d.n}</button>`).join('');
+sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;sw.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));dialU.uColor.value.set(...DIALS[+b.dataset.i].c)};
+let lume=0,lumeT=0;const lb=document.getElementById('lume');
+lb.onclick=()=>{lumeT=lumeT?0:1;lb.setAttribute('aria-pressed',!!lumeT);lb.textContent=lumeT?'Back to daylight':'See it in the dark'};
+const toast=document.getElementById('toast');
+document.getElementById('buy').onclick=()=>{toast.textContent='Demo only: on a client site this button is their own cart.'};
+
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const t=Math.tan(15*Math.PI/180);camera.position.set(0,0,Math.max(43/t,33/(t*camera.aspect)));camera.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+
+const q=new THREE.Quaternion(),L=new THREE.Vector3();
+const tick=now=>{
+  if(!reduce&&now-last>3000){const s=now/1000;tx=0.5*Math.sin(s*0.45);ty=0.32*Math.sin(s*0.31)}
+  cx+=(tx-cx)*0.07;cy+=(ty-cy)*0.07;
+  watch.rotation.y=cx*0.62;watch.rotation.x=cy*0.48;
+  L.set(cx*1.6,-cy*1.6+0.35,1).normalize();key.position.copy(L).multiplyScalar(100);
+  q.copy(watch.quaternion).invert();const Ll=L.clone().applyQuaternion(q);
+  dialU.uLight.value.set(Ll.x,Ll.y);dialU.uGain.value=0.55+0.9*Math.min(1,Math.hypot(Ll.x,Ll.y)*1.6);
+  lume+=(lumeT-lume)*0.08;dialU.uLume.value=lume;lumeM.emissiveIntensity=lume*9;print.material.color.setScalar(1-0.8*lume);
+  renderer.toneMappingExposure=1.05-0.8*lume;key.intensity=1.4*(1-lume*0.9);
+  const d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=(d.getHours()%12)+min/60;
+  hS.rotation.z=-sec*Math.PI/30;hM.rotation.z=-min*Math.PI/30;hH.rotation.z=-hr*Math.PI/6;
+  readout.textContent=`Lamp ${Math.round(Math.atan2(Ll.y,Ll.x)*180/Math.PI)}° · Tilt ${Math.round(Math.hypot(cx*0.62,cy*0.48)*180/Math.PI)}°`;
+  renderer.render(scene,camera);requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+}
+}
+</script>
