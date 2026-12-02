@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brass &amp; Blade – booking demo</title>
+<meta name="description" content="Sample bilingual booking page by OMEGA MX: pick a service, barber, day and time, then send the booking on WhatsApp. Made-up business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141414;--card:#1d1d1d;--ink:#f3efe8;--soft:#a8a196;--line:#2f2d2a;--brass:#c9a04f;--green:#1f8a5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Tajawal,system-ui,sans-serif}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] input{font-family:Tajawal,Inter,system-ui,sans-serif}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-stretch:80%;margin:0;line-height:1.05}
+[dir=rtl] h1,[dir=rtl] h2{font-family:Tajawal,sans-serif;font-weight:800}
+.ribbon{background:var(--brass);color:#1a1408;text-align:center;font-size:13px;padding:7px 16px;font-weight:500}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 120px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:22px;letter-spacing:.04em;color:var(--brass)}
+[dir=rtl] .logo{font-family:Tajawal}
+.lang{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer;min-height:40px}
+.hero{padding:26px 0 18px}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:800}
+.hero p{color:var(--soft);max-width:40ch;font-size:17px;margin:12px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--soft);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+h2{font-size:24px;margin:34px 0 12px;font-weight:700}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brass);color:#1a1408;font:700 14px Inter;margin-inline-end:10px;vertical-align:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.opt{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);cursor:pointer;font:inherit;min-height:64px}
+.opt small{display:block;color:var(--soft);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--brass);background:#262016}
+.opt:focus-visible,.slot:focus-visible,.day:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:0 0 auto;width:72px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 0;color:var(--ink);cursor:pointer;text-align:center;font:inherit}
+.day b{display:block;font-size:20px}
+.day small{color:var(--soft);font-size:12px}
+.day[aria-pressed=true]{border-color:var(--brass);background:#262016}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;color:var(--ink);cursor:pointer;font:600 15px Inter,Tajawal,sans-serif;font-variant-numeric:tabular-nums}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.slot[aria-pressed=true]{background:var(--brass);color:#1a1408;border-color:var(--brass)}
+input{width:100%;max-width:420px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:10px 14px}
+input:focus{outline:2px solid var(--brass)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0c0c0cf2;border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar .in{max-width:980px;margin:0 auto;padding:12px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.sum{font-size:14px;color:var(--soft)}
+.sum b{color:var(--ink);display:block;font-size:15px}
+.send{background:var(--green);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:600 15px Inter,Tajawal,sans-serif;cursor:pointer;white-space:nowrap;min-height:48px}
+.send:disabled{opacity:.45;cursor:not-allowed}
+footer{color:var(--soft);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="ribbon" data-t="ribbon"></div>
+<div class="wrap">
+<header><div class="logo" data-t="brand"></div><button class="lang" id="lang"></button></header>
+<div class="hero">
+  <h1 data-t="h1"></h1>
+  <p data-t="lead"></p>
+  <div class="meta"><span data-t="m1"></span><span data-t="m2"></span><span data-t="m3"></span></div>
+</div>
+<h2><span class="step">1</span><span data-t="s1"></span></h2><div class="grid" id="svc"></div>
+<h2><span class="step">2</span><span data-t="s2"></span></h2><div class="grid" id="brb"></div>
+<h2><span class="step">3</span><span data-t="s3"></span></h2><div class="days" id="days"></div><div class="slots" id="slots"></div>
+<h2><span class="step">4</span><span data-t="s4"></span></h2><input id="nm" autocomplete="name" data-ph="ph">
+<footer data-t="foot"></footer>
+</div>
+<div class="bar"><div class="in"><div class="sum" id="sum"></div><button class="send" id="send" data-t="send"></button></div></div>
+<script>
+const SV=[
+ {id:'cut',p:5,m:30,en:['Haircut','Wash and style included'],ar:['قص الشعر','يشمل الغسيل والتصفيف']},
+ {id:'brd',p:3,m:20,en:['Beard trim','Hot towel finish'],ar:['تهذيب اللحية','مع منشفة ساخنة']},
+ {id:'cb',p:7,m:45,en:['Haircut + beard','Most booked'],ar:['قص + لحية','الأكثر طلبًا']},
+ {id:'kid',p:4,m:25,en:['Kids cut','Under 12'],ar:['قص أطفال','أقل من ١٢ سنة']},
+ {id:'mp',p:8,m:50,en:['Manicure + pedicure','For men'],ar:['مناكير وباديكير','للرجال']}
+];
+const BR=[{id:'any',en:['Any barber','First free chair'],ar:['أي حلاق','أول كرسي متاح']},{id:'a',en:['Ahmad','Fades, classic cuts'],ar:['أحمد','تدريج وقصات كلاسيك']},{id:'r',en:['Rami','Beards, hot towel'],ar:['رامي','اللحى والمنشفة الساخنة']}];
+const T={
+ en:{ribbon:'Sample booking page by OMEGA MX · Made-up barber, prices and times are placeholders',brand:'BRASS & BLADE',lang:'العربية',h1:'Book your chair in 30 seconds.',lead:'Pick a service, a barber and a time. Your booking goes straight to our WhatsApp, so there is no app to download.',m1:'Salmiya, Kuwait',m2:'Daily 10:00 – 23:00',m3:'Walk-ins welcome',s1:'Choose a service',s2:'Choose a barber',s3:'Pick a day and time',s4:'Your name',ph:'e.g. Abdullah',send:'Book on WhatsApp',foot:'Sample page built by OMEGA MX to show a bilingual booking page with WhatsApp confirmation. The business is fictional.',min:'min',kwd:'KWD',pick:'Pick a service and a time',hello:'Hello, I would like to book:',svc:'Service',barber:'Barber',when:'When',name:'Name',taken:'taken',today:'Today'},
+ ar:{ribbon:'صفحة حجز تجريبية من OMEGA MX · الصالون والأسعار والمواعيد وهمية',brand:'براس آند بليد',lang:'English',h1:'احجز كرسيك خلال ٣٠ ثانية.',lead:'اختر الخدمة والحلاق والوقت. حجزك يوصل لنا مباشرة على واتساب، بدون تحميل أي تطبيق.',m1:'السالمية، الكويت',m2:'يوميًا ١٠:٠٠ – ٢٣:٠٠',m3:'نستقبل بدون موعد',s1:'اختر الخدمة',s2:'اختر الحلاق',s3:'اختر اليوم والوقت',s4:'اسمك',ph:'مثال: عبدالله',send:'احجز عبر واتساب',foot:'صفحة نموذجية من OMEGA MX لعرض صفحة حجز بلغتين مع تأكيد عبر واتساب. النشاط وهمي.',min:'دقيقة',kwd:'د.ك',pick:'اختر الخدمة والوقت',hello:'مرحبًا، أبي أحجز:',svc:'الخدمة',barber:'الحلاق',when:'الموعد',name:'الاسم',taken:'محجوز',today:'اليوم'}
+};
+let L='en';const st={svc:'cb',br:'any',day:0,slot:null};
+const $=id=>document.getElementById(id);
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
+const fmtDay=(d,i)=>{const loc=L==='ar'?'ar-KW':'en-GB';return{w:i===0?T[L].today:d.toLocaleDateString(loc,{weekday:'short'}),n:d.toLocaleDateString(loc,{day:'numeric'}),m:d.toLocaleDateString(loc,{month:'short'})}};
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const taken=(di,m)=>{const h=(di*131+m*7+(st.br.charCodeAt(0)*13))%11;return h<3};
+function render(){
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);
+  $('lang').textContent=T[L].lang;$('nm').placeholder=T[L].ph;
+  document.title=L==='ar'?'براس آند بليد – صفحة حجز تجريبية':'Brass & Blade – booking demo';
+  $('svc').innerHTML=SV.map(s=>`<button class="opt" aria-pressed="${st.svc===s.id}" data-k="svc" data-v="${s.id}"><b>${s[L][0]}</b><small>${s[L][1]} · ${s.m} ${T[L].min} · ${s.p.toFixed(3)} ${T[L].kwd}</small></button>`).join('');
+  $('brb').innerHTML=BR.map(b=>`<button class="opt" aria-pressed="${st.br===b.id}" data-k="br" data-v="${b.id}"><b>${b[L][0]}</b><small>${b[L][1]}</small></button>`).join('');
+  $('days').innerHTML=days.map((d,i)=>{const f=fmtDay(d,i);return `<button class="day" aria-pressed="${st.day===i}" data-k="day" data-v="${i}"><small>${f.w}</small><b>${f.n}</b><small>${f.m}</small></button>`}).join('');
+  const now=new Date(),nowM=now.getHours()*60+now.getMinutes();
+  let s='';for(let m=600;m<=1350;m+=30){const past=st.day===0&&m<=nowM+20;const tk=taken(st.day,m);const dis=past||tk;
+    s+=`<button class="slot" ${dis?'disabled':''} aria-pressed="${st.slot===m}" data-k="slot" data-v="${m}" ${tk&&!past?`title="${T[L].taken}"`:''}>${hm(m)}</button>`}
+  $('slots').innerHTML=s;summary();
+}
+function summary(){
+  const s=SV.find(x=>x.id===st.svc);const ok=s&&st.slot!==null;
+  const f=fmtDay(days[st.day],st.day);
+  $('sum').innerHTML=ok?`<b>${s[L][0]} · ${s.p.toFixed(3)} ${T[L].kwd}</b>${f.w} ${f.n} ${f.m} · ${hm(st.slot)}`:`<b>${T[L].pick}</b>`;
+  $('send').disabled=!ok;
+}
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const k=b.dataset.k,v=b.dataset.v;
+  if(k==='day'){st.day=+v;st.slot=null}else if(k==='slot'){st.slot=+v}else if(k==='br'){st.br=v;st.slot=null}else st[k]=v;render()});
+$('lang').onclick=()=>{L=L==='en'?'ar':'en';render()};
+$('send').onclick=()=>{const s=SV.find(x=>x.id===st.svc),b=BR.find(x=>x.id===st.br),f=fmtDay(days[st.day],st.day);if(st.slot===null)return;
+  const nm=$('nm').value.trim();
+  const msg=`${T[L].hello}\n${T[L].svc}: ${s[L][0]} (${s.p.toFixed(3)} ${T[L].kwd})\n${T[L].barber}: ${b[L][0]}\n${T[L].when}: ${f.w} ${f.n} ${f.m}, ${hm(st.slot)}`+(nm?`\n${T[L].name}: ${nm}`:'');
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
+render();
+</script>
+</body>
+</html>
