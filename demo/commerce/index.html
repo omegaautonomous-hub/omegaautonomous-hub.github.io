@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maison Aurelia · ميزون أوريليا</title>
+<meta name="description" content="Demo storefront for OMEGA Custom Commerce. Fictional brand and sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../omx-shared/suite.css">
+<style>
+.top{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{color:inherit;text-decoration:none;white-space:nowrap;font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 17px var(--serif);font-style:normal}
+.hero{padding:30px 0 14px}.hero h1{font-size:clamp(34px,7vw,58px);max-width:15ch}
+.hero p{max-width:46ch;color:var(--mute);margin:12px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;min-height:42px;white-space:nowrap;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:40px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr);gap:20px}}
+.pc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(43,33,24,.5)}
+.pc .art{aspect-ratio:1/1;background:var(--paper)}.pc .art svg{width:100%;height:100%;display:block}
+.pc .in{padding:12px 14px 16px;display:flex;flex-direction:column;gap:4px}
+.pc h3{font-size:20px}.pc .pr{font-weight:600}
+.back{background:none;border:0;padding:10px 0;color:var(--mute);min-height:44px}
+.pg{display:grid;gap:26px;padding-bottom:140px}
+@media(min-width:900px){.pg{grid-template-columns:1fr 1.1fr;align-items:start;padding-bottom:60px}.pg .art{position:sticky;top:16px}}
+.pg .art svg{width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line);display:block}
+.grp{margin-top:22px}.grp h3{font-size:21px;margin-bottom:10px}.grp .req{color:var(--accent);font-size:13px;font-family:var(--sans);margin-inline-start:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;min-height:44px;display:inline-flex;gap:8px;align-items:center}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.opt small{opacity:.75}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.cal .wd{font-size:12px;color:var(--mute);text-align:center}
+.cal button{min-height:46px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:2px}
+.cal button[disabled]{background:transparent;color:#B7AA99;border-style:dashed;cursor:not-allowed}
+.cal button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{position:fixed;inset:auto 0 0 0;background:rgba(251,247,241,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar b{font:700 24px var(--serif)}
+.sum{border:1px dashed var(--line);border-radius:12px;padding:14px;margin-top:16px;background:#fff}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.ok{text-align:center;padding:40px 0}.ok .ref{font:700 34px var(--serif);letter-spacing:.06em;margin:10px 0;direction:ltr}
+.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.steps span{padding:5px 12px;border-radius:999px;background:#EFE6D8;font-size:13px}.steps .on{background:var(--ink);color:var(--paper)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="demo-ribbon" id="ribbon"></div>
+<div class="wrap" id="app" aria-live="polite"></div>
+<script>window.OMX_TENANT='aurelia-demo';window.OMX_ENV={demo:true,demoData:'../omx-shared/demo-data.json'};</script>
+<script src="../omx-shared/core.js"></script>
+<script src="../omx-shared/art.js"></script>
+<script src="store.js"></script>
+</body>
+</html>
