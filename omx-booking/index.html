@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OMEGA MX Booking · احجزي موعدج</title>
+<meta name="description" content="نموذج حجز صالون من OMEGA MX: الزبونة تحجز من تلفونها والموعد يوصل الاستقبال على طول. صالون وهمي للعرض.">
+<meta property="og:title" content="OMEGA MX Booking · demo">
+<meta property="og:description" content="Salon booking demo: customers book from their phone, the appointment lands in reception instantly. Fictional salon.">
+<meta name="theme-color" content="#10100F">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One column, phone first. Brand colours come from salon.js. */
+:root{
+  --ground:#F8F4EF;--paper:#fff;--ink:#2F2723;--soft:#7E7067;--line:#E9E0D7;--accent:#8B6F5E;--deep:#3B2F29;--gold:#B89B72;
+  --ok:#1F7A4D;--wa:#1DA851;--warn:#9A5B13;--warnbg:#FBF0DF;--r:16px;
+  --ar-d:"El Messiri","IBM Plex Sans Arabic",system-ui,sans-serif;--ar-b:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  --en-d:"Cormorant Garamond","Times New Roman",serif;--en-b:"Manrope","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--ar-b);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+[lang=en] body{font-family:var(--en-b)}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.ribbon{background:#F3E6C9;color:#6B4E16;font-size:12.5px;text-align:center;padding:7px max(16px,env(safe-area-inset-left,0px));line-height:1.45}
+.ribbon[hidden]{display:none}
+
+.hero{background:linear-gradient(160deg,var(--deep) 0%,#2a211d 100%);color:#F7EFE8;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{padding-block:18px 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:50%;background:var(--logobg,#F7EFE8);box-shadow:0 0 0 1px rgba(247,239,232,.35);color:var(--deep);display:grid;place-items:center;font:600 22px var(--en-d);overflow:hidden;flex:0 0 auto}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand{font:600 21px/1.1 var(--ar-d)}
+.brand small{display:block;font:500 11.5px/1.4 var(--en-b);letter-spacing:.18em;text-transform:uppercase;color:#D9C6B5;margin-top:3px}
+[lang=en] .brand{font:600 25px/1 var(--en-d);letter-spacing:.02em}
+.lang{background:transparent;border:1px solid rgba(247,239,232,.4);color:#F7EFE8;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+h1{font:700 clamp(30px,8vw,46px)/1.2 var(--ar-d);margin:28px 0 8px;text-wrap:balance}
+[lang=en] h1{font:600 clamp(34px,9vw,54px)/1.05 var(--en-d)}
+.lead{color:#E3D4C7;margin:0;max-width:38ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid rgba(247,239,232,.22);border-radius:999px;padding:5px 12px;font-size:13px;color:#EFE3D8}
+.chip b{color:var(--gold);font-weight:600}
+
+main{padding-top:8px}
+section{padding-block:22px 2px}
+section[hidden]{display:none}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.num{font:600 13px var(--en-b);color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:0 0 auto}
+h2{font:600 20px/1.3 var(--ar-d);margin:0}
+[lang=en] h2{font:600 19px/1.3 var(--en-b)}
+.hint{color:var(--soft);font-size:13.5px;margin:-4px 0 12px}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
+.tab[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.list{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;min-height:64px}
+.opt .t{flex:1}
+.opt b{display:block;font-weight:600}
+.opt small{color:var(--soft);font-size:13px}
+.opt .price{font:600 15px var(--en-b);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--deep)}
+.opt[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid #D5C7BA;flex:0 0 auto;display:grid;place-items:center}
+.opt[aria-pressed=true] .dot{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 4px #fff}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--deep);font:600 16px var(--ar-d);flex:0 0 auto}
+.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{scroll-snap-align:start;flex:0 0 auto;width:66px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 0;cursor:pointer;text-align:center}
+.day small{display:block;color:var(--soft);font-size:12px;line-height:1.4}
+.day b{display:block;font:600 20px/1.25 var(--en-b);font-variant-numeric:tabular-nums}
+.day[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.day[aria-pressed=true] small{color:#D9C6B5}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.period{font-size:13px;color:var(--soft);margin:14px 0 8px;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-height:46px;cursor:pointer;font:600 15px var(--en-b);font-variant-numeric:tabular-nums}
+[lang=ar] .slot{font-family:var(--ar-b)}
+.slot[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{color:var(--soft);background:var(--paper);border:1px dashed var(--line);border-radius:var(--r);padding:16px;text-align:center;font-size:14px}
+.skel{height:46px;border-radius:12px;background:linear-gradient(90deg,#efe7df 0%,#f7f2ec 50%,#efe7df 100%);background-size:200% 100%;animation:sh 1.2s infinite linear}
+@keyframes sh{to{background-position:-200% 0}}
+
+.form{display:grid;gap:12px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.field input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px;font-size:16px}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.field .err{color:#A23B2A;font-size:13px;margin-top:4px}
+.tel{direction:ltr;text-align:left}
+[dir=rtl] .tel::placeholder{text-align:right}
+
+.actions{display:grid;gap:10px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;min-height:54px;padding:12px 20px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;width:100%}
+.primary{background:var(--deep);color:#fff}
+.primary:disabled{background:#B9ADA4;cursor:not-allowed}
+.wa{background:transparent;color:var(--wa);border:1.5px solid var(--wa)}
+.wa:disabled{color:#9BB7A6;border-color:#C8D9CF;cursor:not-allowed}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:2px 0 0}
+.notice{border-radius:var(--r);padding:14px 16px;margin-top:14px;font-size:14.5px}
+.notice.warn{background:var(--warnbg);color:var(--warn)}
+.notice .slots{margin-top:10px}
+.notice[hidden]{display:none}
+
+.mine{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mine[hidden]{display:none}
+.mine b{display:block}
+.mine small{color:var(--soft)}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:8px 0}
+
+.info{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px;color:var(--soft)}
+.info b{display:block;color:var(--ink);font-size:14px}
+.maplink{display:inline-block;margin-top:6px;color:var(--accent);font-weight:700;text-decoration:none}
+footer{color:var(--soft);font-size:12px;padding-block:28px 8px;text-align:center}
+
+.bar{position:fixed;inset:auto 0 0 0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar .in{max-width:720px;margin:0 auto;padding:10px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;justify-content:space-between}
+.sum{font-size:13px;color:var(--soft);line-height:1.4}
+.sum b{display:block;color:var(--ink);font-size:14.5px}
+.next{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;min-height:46px;cursor:pointer;white-space:nowrap}
+
+.sheet{position:fixed;inset:0;background:rgba(30,22,18,.5);display:grid;align-items:end;z-index:40}
+.sheet[hidden]{display:none}
+.card{background:var(--paper);border-radius:24px 24px 0 0;max-width:720px;width:100%;margin:0 auto;padding:22px max(20px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.card h3{font:700 22px var(--ar-d);margin:0 0 4px}
+[lang=en] .card h3{font:600 22px var(--en-b)}
+.card p{color:var(--soft);margin:0 0 14px;font-size:14px}
+.okmark{width:52px;height:52px;border-radius:50%;background:#E3F2E9;color:var(--ok);display:grid;place-items:center;margin-bottom:12px}
+.rows{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.rows div:first-child{border-top:0}
+.rows span{color:var(--soft)}
+.rows b{text-align:end}
+.ref{font:700 16px var(--en-b);letter-spacing:.06em;direction:ltr}
+.bubble{background:#E9F7EE;border:1px solid #CDEBD9;border-radius:16px 16px 4px 16px;padding:14px;white-space:pre-wrap;font-size:14.5px;line-height:1.65}
+.sheet .actions{margin-top:16px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:620px){.list{grid-template-columns:1fr 1fr}.actions.two{grid-template-columns:1.3fr 1fr}}
+</style>
+</head>
+<body>
+<div class="ribbon" id="ribbon" hidden></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="mark"><div class="logo" id="logo"></div><div class="brand"><span id="brand"></span><small id="brandSub"></small></div></div>
+      <button class="lang" id="lang" type="button"></button>
+    </div>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="mine" id="mine" hidden></div>
+
+  <section id="secSvc">
+    <div class="sh"><span class="num">1</span><h2 data-t="s1"></h2></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="list" id="svcs"></div>
+  </section>
+
+  <section id="secPro" hidden>
+    <div class="sh"><span class="num">2</span><h2 data-t="s2"></h2></div>
+    <div class="pros" id="pros"></div>
+  </section>
+
+  <section id="secTime">
+    <div class="sh"><span class="num" id="n3">3</span><h2 data-t="s3"></h2></div>
+    <div class="days" id="days"></div>
+    <div id="slots"></div>
+    <div class="notice warn" id="taken" hidden></div>
+  </section>
+
+  <section id="secMe">
+    <div class="sh"><span class="num" id="n4">4</span><h2 data-t="s4"></h2></div>
+    <div class="form">
+      <div class="field"><label for="nm" data-t="nm"></label><input id="nm" autocomplete="name" maxlength="60"><div class="err" id="nmErr" hidden></div></div>
+      <div class="field"><label for="ph" data-t="ph"></label><input id="ph" class="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"><div class="err" id="phErr" hidden></div></div>
+    </div>
+    <div class="actions two">
+      <button class="btn primary" id="confirm" type="button" disabled></button>
+      <button class="btn wa" id="waBtn" type="button" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span data-t="wa"></span>
+      </button>
+    </div>
+    <p class="note" data-t="actNote"></p>
+    <div class="notice warn" id="err" hidden></div>
+  </section>
+
+  <div class="info" id="info"></div>
+  <footer id="foot"></footer>
+</main>
+
+<div class="bar"><div class="in">
+  <div class="sum" id="sum"></div>
+  <button class="next" id="next" type="button"></button>
+</div></div>
+
+<div class="sheet" id="okSheet" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="okT">
+    <div class="okmark"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 id="okT" data-t="okT"></h3>
+    <p data-t="okP"></p>
+    <div class="rows" id="okRows"></div>
+    <div class="actions"><button class="btn ghost" id="okClose" type="button" data-t="close"></button></div>
+  </div>
+</div>
+
+<div class="sheet" id="waSheet" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="waT">
+    <h3 id="waT" data-t="waT"></h3>
+    <p data-t="waP"></p>
+    <div class="bubble" id="bubble"></div>
+    <div class="actions">
+      <a class="btn primary" id="waGo" target="_blank" rel="noopener" style="background:var(--wa)" data-t="waGo"></a>
+      <button class="btn ghost" id="waBack" type="button" data-t="back"></button>
+    </div>
+  </div>
+</div>
+
+<script src="salon.js"></script>
+<script src="api.js"></script>
+<script>
+const S = window.SALON, $ = id => document.getElementById(id);
+const T = {
+ ar: {lang:'English', h1:'احجزي موعدج من تلفونج', lead:'اختاري الخدمة والمختصة والوقت، وأكدي حجزج على طول.',
+  s1:'اختاري الخدمة', s2:'اختاري المختصة', s3:'اختاري اليوم والوقت', s4:'بياناتج',
+  any:'أي مختصة متاحة', anyS:'أقرب موعد', nm:'الاسم', ph:'رقم التلفون', phPh:'مثال: 5xxxxxxx', nmPh:'مثال: نوره',
+  confirm:'تأكيد الحجز', confirming:'لحظة، نثبّت موعدج…', wa:'طلب موعد عبر واتساب', actNote:'«تأكيد الحجز» يثبّت موعدج الحين. طلب الواتساب يتأكد بعد رد الصالون.',
+  morning:'الصبح', afternoon:'العصر', evening:'المسا', today:'اليوم', tomorrow:'باچر', min:'دقيقة', kwd:'د.ك',
+  loading:'نشيّك المواعيد…', none:'ما فيه مواعيد فاضية بهاليوم. جربي يوم ثاني.', closed:'مسكّر',
+  pickSvc:'اختاري خدمة', pickTime:'اختاري الوقت', fill:'اكتبي اسمج ورقمج', ready:'جاهزة للتأكيد', go:'كمّلي', goBook:'تأكيد',
+  errName:'اكتبي اسمج', errPhone:'اكتبي رقم تلفون صحيح (٨ أرقام)', errNet:'صار خلل بالاتصال. اضغطي «تأكيد الحجز» مرة ثانية، ما بيتكرر الحجز.',
+  errGen:'ما قدرنا نثبّت الموعد. جربي وقت ثاني أو اطلبي عبر واتساب.', taken:'هالوقت انحجز قبل شوي. هذي أقرب أوقات فاضية بنفس اليوم:', takenNone:'هالوقت انحجز قبل شوي، وما فيه أوقات ثانية بهاليوم. اختاري يوم ثاني.',
+  okT:'تم حجز موعدج', okP:'وصل حجزج للصالون. احتفظي برقم الحجز.', svc:'الخدمة', pro:'المختصة', day:'اليوم', time:'الوقت', ref:'رقم الحجز', close:'تمام',
+  waT:'طلبج جاهز', waP:'يتأكد موعدج بعد رد الصالون. هذي الرسالة اللي بتوصلهم:', waGo:'افتحي واتساب وأرسلي', back:'رجوع',
+  hello:'مرحبا {n}، أبي أحجز موعد:', who:'الاسم', tel:'الرقم', anyW:'أي مختصة',
+  mine:'عندج موعد محجوز', mineX:'انلغى موعدج', newB:'حجز جديد',
+  hours:'الدوام', where:'الموقع', map:'افتحي الموقع بالخريطة', reviews:'تقييم على قوقل',
+  ribbon:'نموذج من OMEGA MX · صالون وهمي للعرض · جربي الحجز، كل الحجوزات تجريبية',
+  foot:'صفحة الحجز من OMEGA MX'},
+ en: {lang:'العربية', h1:'Book your visit from your phone', lead:'Pick a service, a specialist and a time, and confirm straight away.',
+  s1:'Choose a service', s2:'Choose a specialist', s3:'Pick a day and time', s4:'Your details',
+  any:'Any available specialist', anyS:'Earliest time', nm:'Name', ph:'Mobile number', phPh:'e.g. 5xxxxxxx', nmPh:'e.g. Noura',
+  confirm:'Confirm booking', confirming:'Saving your appointment…', wa:'Request on WhatsApp', actNote:'“Confirm booking” secures your time now. A WhatsApp request is confirmed once the salon replies.',
+  morning:'Morning', afternoon:'Afternoon', evening:'Evening', today:'Today', tomorrow:'Tomorrow', min:'min', kwd:'KWD',
+  loading:'Checking times…', none:'No free times on this day. Try another day.', closed:'Closed',
+  pickSvc:'Choose a service', pickTime:'Choose a time', fill:'Add your name and number', ready:'Ready to confirm', go:'Next', goBook:'Confirm',
+  errName:'Please add your name', errPhone:'Please add a valid mobile number (8 digits)', errNet:'Connection problem. Tap “Confirm booking” again; it will not book twice.',
+  errGen:'We could not save that time. Try another time or request on WhatsApp.', taken:'That time was just taken. Nearest free times that day:', takenNone:'That time was just taken and nothing else is free that day. Please pick another day.',
+  okT:'Your appointment is booked', okP:'The salon has your booking. Keep your booking reference.', svc:'Service', pro:'Specialist', day:'Day', time:'Time', ref:'Reference', close:'Done',
+  waT:'Your request is ready', waP:'Your appointment is confirmed once the salon replies. This is the message they will get:', waGo:'Open WhatsApp and send', back:'Back',
+  hello:'Hello {n}, I would like to book:', who:'Name', tel:'Mobile', anyW:'Any specialist',
+  mine:'You have a booking', mineX:'Your booking was cancelled', newB:'New booking',
+  hours:'Hours', where:'Location', map:'Open in Google Maps', reviews:'Google reviews',
+  ribbon:'OMEGA MX demo · fictional salon · try booking, all bookings are test bookings',
+  foot:'Booking page by OMEGA MX'}
+};
+let L = 'ar';
+const st = { cat: S.categories[0].id, svc: null, pro: 'any', day: null, slot: null, slotPros: [] };
+const cache = {}; let loadingKey = null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svc = () => S.services.find(s => s.id === st.svc);
+const proBy = id => S.specialists.find(p => p.id === id);
+const qualified = () => svc() ? svc().by.map(proBy).filter(Boolean) : [];
+const money = v => v.toFixed(3) + ' ' + T[L].kwd;
+const dur = m => m + ' ' + T[L].min;
+const days = [...Array(S.maxDays + 1)].map((_, i) => KT.addDays(KT.today(), i));
+const opensOn = iso => { const d = KT.dow(iso); if (!S.hours[d]) return false; const pros = svc() ? (st.pro === 'any' ? qualified() : [proBy(st.pro)]) : S.specialists; return pros.some(p => p && p.shifts[d]); };
+const dayLabel = (iso, i) => ({ w: i === 0 ? T[L].today : i === 1 ? T[L].tomorrow : KT.fmtDay(iso, L, { weekday: 'short' }), n: KT.fmtDay(iso, L, { day: 'numeric' }), m: KT.fmtDay(iso, L, { month: 'short' }) });
+const longDay = iso => KT.fmtDay(iso, L, { weekday: 'long', day: 'numeric', month: 'long' });
+const phoneDigits = () => { let d = $('ph').value.replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.length === 8) d = '965' + d; return d; };
+const phoneOk = () => { const d = phoneDigits(); return /^965[245679]\d{7}$/.test(d) || (d.length >= 10 && d.length <= 15 && !d.startsWith('965')); };
+const slotKey = () => `${st.svc}|${st.pro}|${st.day}`;
+
+function applyBrand() {
+  const c = S.colors, R = document.documentElement.style;
+  Object.entries(c).forEach(([k, v]) => R.setProperty('--' + k, v));
+  $('logo').innerHTML = S.logo ? `<img src="${esc(S.logo)}" alt="">` : esc(S.name.en.replace(/^By\s+/i, '').charAt(0));
+  $('ribbon').hidden = !S.sample;
+}
+
+function render() {
+  const t = T[L], R = document.documentElement; R.lang = L; R.dir = L === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
+  document.title = `${S.name[L]} · ${L === 'ar' ? 'احجزي موعدج' : 'Book an appointment'}`;
+  $('lang').textContent = t.lang; $('brand').textContent = S.name[L]; $('brandSub').textContent = S.tagline[L];
+  $('ribbon').textContent = t.ribbon; $('nm').placeholder = t.nmPh; $('ph').placeholder = t.phPh;
+  $('confirm').textContent = busy ? t.confirming : t.confirm;
+  $('chips').innerHTML = (S.rating ? `<span class="chip"><b>${S.rating.value} ★</b> ${S.rating.count} ${t.reviews}</span>` : '') + `<span class="chip">${esc(S.area[L])}</span>`;
+  $('info').innerHTML = `<div><b>${t.hours}</b>${hoursText()}</div><div><b>${t.where}</b>${esc((S.address || S.area)[L])}${S.map ? `<br><a class="maplink" href="${esc(S.map)}" target="_blank" rel="noopener">${t.map} ↗</a>` : ''}</div>`;
+  $('foot').textContent = t.foot;
+
+  const cats = S.categories.filter(c => S.services.some(s => s.cat === c.id));
+  $('tabs').hidden = cats.length < 2;
+  $('tabs').innerHTML = cats.map(c => `<button class="tab" role="tab" type="button" aria-selected="${st.cat === c.id}" data-cat="${c.id}">${esc(c[L])}</button>`).join('');
+  $('svcs').innerHTML = S.services.filter(s => s.cat === st.cat).map(s => `<button class="opt" type="button" aria-pressed="${st.svc === s.id}" data-svc="${s.id}">
+    <span class="dot"></span><span class="t"><b>${esc(s[L])}</b><small>${dur(s.min)}</small></span><span class="price">${money(s.price)}</span></button>`).join('');
+
+  const q = qualified(), many = q.length > 1;
+  $('secPro').hidden = !many;
+  $('n3').textContent = many ? 3 : 2; $('n4').textContent = many ? 4 : 3;
+  $('pros').innerHTML = many ? [`<button class="opt" type="button" aria-pressed="${st.pro === 'any'}" data-pro="any"><span class="av">✦</span><span class="t"><b>${t.any}</b><small>${t.anyS}</small></span></button>`]
+    .concat(q.map(p => `<button class="opt" type="button" aria-pressed="${st.pro === p.id}" data-pro="${p.id}"><span class="av">${esc(p[L].charAt(0))}</span><span class="t"><b>${esc(p[L])}</b></span></button>`)).join('') : '';
+
+  $('days').innerHTML = days.map((iso, i) => { const f = dayLabel(iso, i), open = opensOn(iso);
+    return `<button class="day" type="button" ${open ? '' : 'disabled'} aria-pressed="${st.day === iso}" data-day="${iso}"><small>${f.w}</small><b>${f.n}</b><small>${open ? f.m : t.closed}</small></button>`; }).join('');
+  renderSlots(); summary();
+}
+
+// Opening hours as one line, e.g. "Mon–Sat 10am–8pm · Sun closed" (week shown from Monday).
+function hoursText() {
+  const order = [1, 2, 3, 4, 5, 6, 0], key = d => (S.hours[d] || []).join('-'), groups = [];
+  order.forEach(d => { const g = groups[groups.length - 1]; if (g && g.k === key(d)) g.to = d; else groups.push({ k: key(d), from: d, to: d }); });
+  const dn = d => new Date(Date.UTC(2026, 0, 4 + d)).toLocaleDateString(L === 'ar' ? 'ar-KW' : 'en-GB', { weekday: L === 'ar' ? 'long' : 'short', timeZone: 'UTC' });
+  const sh = t => KT.hm(t, L).replace(':00', '');
+  return groups.map(g => `${dn(g.from)}${g.to !== g.from ? '–' + dn(g.to) : ''} ${g.k ? S.hours[g.from].map(sh).join('–') : T[L].closed}`).join(' · ');
+}
+
+function renderSlots() {
+  const t = T[L], box = $('slots');
+  if (!st.svc || !st.day) { box.innerHTML = ''; return; }
+  const data = cache[slotKey()];
+  if (!data) { box.innerHTML = `<div class="period">${t.loading}</div><div class="slots">${'<div class="skel"></div>'.repeat(6)}</div>`; return; }
+  if (data.error) { box.innerHTML = `<div class="empty">${t.errNet}</div>`; return; }
+  if (!data.length) { box.innerHTML = `<div class="empty">${t.none}</div>`; return; }
+  const groups = [['morning', 0, 720], ['afternoon', 720, 1020], ['evening', 1020, 1440]];
+  box.innerHTML = groups.map(([k, a, b]) => { const g = data.filter(s => { const m = KT.mins(s.start.slice(11)); return m >= a && m < b; });
+    return g.length ? `<div class="period">${t[k]}</div><div class="slots">${g.map(s => `<button class="slot" type="button" aria-pressed="${st.slot === s.start}" data-slot="${s.start}">${KT.hm(s.start.slice(11), L)}</button>`).join('')}</div>` : ''; }).join('');
+}
+
+// Always ask the server again (times change as others book); show the last answer meanwhile.
+async function loadSlots() {
+  if (!st.svc || !st.day) return;
+  const key = slotKey();
+  loadingKey = key; $('slots').setAttribute('aria-busy', 'true'); renderSlots();
+  const r = await API.slots(st.svc, st.day, st.pro);
+  if (r && r.slots) cache[key] = r.slots; else if (!cache[key]) cache[key] = { error: true };
+  if (loadingKey !== key) return;
+  $('slots').setAttribute('aria-busy', 'false');
+  if (st.slot && Array.isArray(cache[key]) && !cache[key].some(s => s.start === st.slot)) st.slot = null;
+  renderSlots(); summary();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadSlots(); });
+setInterval(() => { if (!document.hidden && $('okSheet').hidden && $('waSheet').hidden && !busy) loadSlots(); }, 60000);
+
+function summary() {
+  const t = T[L], s = svc();
+  let txt, can = false;
+  if (!s) txt = `<b>${t.pickSvc}</b>`;
+  else if (!st.slot) txt = `<b>${esc(s[L])} · ${money(s.price)}</b>${t.pickTime}`;
+  else { txt = `<b>${esc(s[L])} · ${KT.hm(st.slot.slice(11), L)}</b>${longDay(st.day)}`; can = true; }
+  $('sum').innerHTML = txt;
+  const ready = can && $('nm').value.trim() && phoneOk();
+  $('next').textContent = ready ? t.goBook : t.go;
+  $('confirm').disabled = !can || busy;
+  $('waBtn').disabled = !can;
+}
+
+function firstOpenDay() { return days.find(opensOn) || days[0]; }
+function scrollTo(id) { $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+
+document.body.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.cat) { st.cat = b.dataset.cat; render(); return; }
+  if (b.dataset.svc) { st.svc = b.dataset.svc; st.slot = null; if (!qualified().some(p => p.id === st.pro)) st.pro = 'any'; if (!st.day || !opensOn(st.day)) st.day = firstOpenDay(); hideNotices(); render(); loadSlots(); return; }
+  if (b.dataset.pro) { st.pro = b.dataset.pro; st.slot = null; if (!opensOn(st.day)) st.day = firstOpenDay(); hideNotices(); render(); loadSlots(); return; }
+  if (b.dataset.day) { st.day = b.dataset.day; st.slot = null; hideNotices(); render(); loadSlots(); return; }
+  if (b.dataset.slot) { st.slot = b.dataset.slot; hideNotices(); renderSlots(); summary(); return; }
+});
+function hideNotices() { $('taken').hidden = true; $('err').hidden = true; }
+$('lang').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; render(); if (!$('okSheet').hidden) showOk(lastOk); if (!$('waSheet').hidden) openWa(); renderMine(); };
+['nm', 'ph'].forEach(id => $(id).addEventListener('input', () => { $(id + 'Err').hidden = true; summary(); }));
+$('next').onclick = () => {
+  if (!svc()) return scrollTo('secSvc');
+  if (!$('secPro').hidden && !st.slot && st.pro === 'any' && !document.querySelector('[data-slot]')) return scrollTo('secPro');
+  if (!st.slot) return scrollTo('secTime');
+  if (!$('nm').value.trim() || !phoneOk()) { scrollTo('secMe'); (!$('nm').value.trim() ? $('nm') : $('ph')).focus(); return; }
+  $('confirm').click();
+};
+
+// ── Direct booking ──
+let busy = false, lastOk = null;
+const PKEY = 'omx-pending-' + S.calendar, MKEY = 'omx-mine-' + S.calendar;
+const store = { get: (k, s) => { try { return JSON.parse((s ? sessionStorage : localStorage).getItem(k)); } catch (e) { return null; } },
+                set: (k, v, s) => { try { (s ? sessionStorage : localStorage).setItem(k, JSON.stringify(v)); } catch (e) {} },
+                del: (k, s) => { try { (s ? sessionStorage : localStorage).removeItem(k); } catch (e) {} } };
+
+$('confirm').onclick = async () => {
+  if (busy) return;
+  hideNotices();
+  const name = $('nm').value.trim();
+  $('nmErr').hidden = !!name; $('nmErr').textContent = T[L].errName;
+  $('phErr').hidden = phoneOk(); $('phErr').textContent = T[L].errPhone;
+  if (!name || !phoneOk()) { (!name ? $('nm') : $('ph')).focus(); return; }
+  const body = { service: st.svc, specialist: st.pro, start: st.slot, name, phone: phoneDigits() };
+  const sig = JSON.stringify(body);
+  let pend = store.get(PKEY, true);
+  if (!pend || pend.sig !== sig) { pend = { sig, idem: API.uuid() }; store.set(PKEY, pend, true); }
+  busy = true; $('confirm').disabled = true; $('confirm').textContent = T[L].confirming;
+  const r = await API.book({ ...body, idem: pend.idem });
+  busy = false; $('confirm').textContent = T[L].confirm; summary();
+  if (r.ok) {
+    store.del(PKEY, true);
+    const mine = { idem: pend.idem, ref: r.ref, service: r.service, specialist: r.specialist, start: r.start, end: r.end };
+    store.set(MKEY, mine); st.slot = null;
+    showOk(mine); loadSlots(); renderMine(); return;
+  }
+  if (r.error === 'taken') {
+    store.del(PKEY, true); st.slot = null;
+    const alts = r.alternatives || [];
+    $('taken').innerHTML = alts.length ? `${T[L].taken}<div class="slots">${alts.map(s => `<button class="slot" type="button" data-slot="${s.start}">${KT.hm(s.start.slice(11), L)}</button>`).join('')}</div>` : T[L].takenNone;
+    $('taken').hidden = false; loadSlots().then(() => { $('taken').hidden = false; }); summary();
+    $('taken').scrollIntoView({ block: 'center' }); return;
+  }
+  $('err').textContent = r.error === 'network' || r.error === 'server' ? T[L].errNet : T[L].errGen; $('err').hidden = false;
+};
+
+function rowsFor(m) {
+  const t = T[L], s = S.services.find(x => x.id === m.service), p = proBy(m.specialist);
+  return `<div><span>${t.svc}</span><b>${esc(s ? s[L] : m.service)}</b></div><div><span>${t.pro}</span><b>${esc(p ? p[L] : '')}</b></div>
+    <div><span>${t.day}</span><b>${longDay(m.start.slice(0, 10))}</b></div><div><span>${t.time}</span><b>${KT.hm(m.start.slice(11), L)} – ${KT.hm(m.end.slice(11), L)}</b></div>
+    <div><span>${t.ref}</span><b class="ref">${esc(m.ref)}</b></div>`;
+}
+function showOk(m) { if (!m) return; lastOk = m; $('okRows').innerHTML = rowsFor(m); $('okSheet').hidden = false; $('okClose').focus(); }
+$('okClose').onclick = () => { $('okSheet').hidden = true; };
+
+async function renderMine(check) {
+  const m = store.get(MKEY);
+  if (!m || m.end.slice(0, 16) < `${KT.today()}T${KT.nowHM()}`) { $('mine').hidden = true; return; }
+  if (check) { const r = await API.status(m.idem); if (r && r.ok) { m.status = r.status; m.start = r.start; m.end = r.end; m.specialist = r.specialist; store.set(MKEY, m); } }
+  const s = S.services.find(x => x.id === m.service), t = T[L];
+  $('mine').innerHTML = `<div><b>${m.status === 'cancelled' ? t.mineX : t.mine}</b><small>${esc(s ? s[L] : '')} · ${longDay(m.start.slice(0, 10))} · ${KT.hm(m.start.slice(11), L)} · <span class="ref">${esc(m.ref)}</span></small></div>
+    <button class="linkbtn" type="button" id="mineOpen">${m.status === 'cancelled' ? t.newB : t.ref + ' ›'}</button>`;
+  $('mine').hidden = false;
+  $('mineOpen').onclick = () => m.status === 'cancelled' ? (store.del(MKEY), $('mine').hidden = true) : showOk(m);
+}
+
+// ── WhatsApp request (does not hold the time) ──
+function waText() {
+  const t = T[L], s = svc(), p = st.pro === 'any' ? null : proBy(st.pro), nm = $('nm').value.trim(), ph = $('ph').value.trim();
+  const lines = [t.hello.replace('{n}', S.name[L]), `${t.svc}: ${s[L]}`, `${t.pro}: ${p ? p[L] : t.anyW}`, `${t.day}: ${longDay(st.day)}`, `${t.time}: ${KT.hm(st.slot.slice(11), L)}`];
+  if (nm) lines.push(`${t.who}: ${nm}`); if (ph) lines.push(`${t.tel}: ${ph}`);
+  return lines.join('\n');
+}
+function openWa() { const m = waText(); $('bubble').textContent = m; $('waGo').href = `https://wa.me/${S.whatsapp || ''}?text=${encodeURIComponent(m)}`; $('waSheet').hidden = false; $('waBack').focus(); }
+$('waBtn').onclick = () => { if (st.slot) openWa(); };
+$('waBack').onclick = () => { $('waSheet').hidden = true; };
+['okSheet', 'waSheet'].forEach(id => $(id).addEventListener('click', e => { if (e.target.id === id) $(id).hidden = true; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('okSheet').hidden = true; $('waSheet').hidden = true; } });
+
+applyBrand(); render(); renderMine(true);
+</script>
+</body>
+</html>
