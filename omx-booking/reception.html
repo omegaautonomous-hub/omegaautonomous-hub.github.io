@@ -48,7 +48,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .tag.online{background:var(--okbg);color:var(--ok)}
 .tag.whatsapp{background:#E4F6EA;color:#137A3C}
 .ref{font:600 12.5px var(--fe);letter-spacing:.04em;direction:ltr}
-.phone{direction:ltr;font-family:var(--fe);color:var(--ink);text-decoration:none;font-weight:600}
+.phone{direction:ltr;unicode-bidi:isolate;font-family:var(--fe);color:var(--ink);text-decoration:none;font-weight:600}
 .acts{grid-column:2;display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
 .sm{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:13px;min-height:36px}
 .sm.bad{color:var(--bad)}
@@ -88,6 +88,34 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .login h1{font-size:20px;margin:0 0 4px}
 .login p{color:var(--soft);margin:0 0 16px;font-size:14px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;margin:12px 0 2px}
+.tab{flex:1;border:0;background:transparent;border-radius:999px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--deep);color:#fff}
+.tag.pending{background:var(--warnbg);color:var(--warn)}.tag.st-pending{background:var(--warnbg);color:var(--warn)}
+.tag.st-confirmed{background:var(--okbg);color:var(--ok)}.tag.st-completed{background:#E8EEF7;color:#2C4F7C}
+.tag.st-no_show,.tag.st-cancelled{background:var(--badbg);color:var(--bad)}.tag.new{background:#F3E6C9;color:#6B4E16}.tag.ret{background:var(--okbg);color:var(--ok)}
+.sm.ok{color:var(--ok)}.namebtn{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:15.5px;color:var(--ink);cursor:pointer;text-align:start;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.crmtop{display:grid;gap:8px;margin:12px 0 4px}.crmtop input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--paper);font-size:16px}
+.crow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.crow .cmain{display:grid}.crow .cside{display:grid;justify-items:end;gap:2px;font-size:12.5px;color:var(--soft)}.bad{color:var(--bad)}
+.av{width:38px;height:38px;border-radius:50%;background:#EFE5DB;color:var(--deep);display:grid;place-items:center;font-weight:700}.av.lg{width:52px;height:52px;font-size:20px}
+.phead{display:flex;gap:12px;align-items:center}.kvs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.kv{background:var(--ground);border-radius:12px;padding:8px 10px;display:grid}.kv span{font-size:12px;color:var(--soft)}.kv b{font-size:15px}
+.mkt{margin:10px 0;border-radius:12px;padding:9px 12px;background:#F1EAE3;font-size:13.5px}.mkt.on{background:var(--okbg);color:var(--ok)}
+.exbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}.exbox summary{cursor:pointer;font-weight:700}
+.danger-z summary{color:var(--bad)}.card h4{margin:16px 0 8px;font-size:15px}.notes{display:grid;gap:6px}
+.notes .note{background:var(--ground);border-radius:10px;padding:8px 10px;font-size:14px}.notes .note small{display:block;color:var(--soft);font-size:11.5px}
+.hist{display:grid;gap:6px}.hrow{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;border-bottom:1px solid var(--line);padding:6px 0}
+.optin{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer}.optin input{width:20px;height:20px;flex:none;margin-top:2px}
+.btn.wa{background:var(--wa);color:#fff;text-align:center;text-decoration:none;display:grid;place-items:center}a.btn.ghost{text-align:center;text-decoration:none;display:grid;place-items:center}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}@media (min-width:720px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:2px}.tile span{font-size:12.5px;color:var(--soft)}.tile b{font-size:22px}.tile small{font-size:11.5px;color:var(--soft)}
+.bars{display:grid;gap:6px}.bar{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:8px;align-items:center;font-size:13.5px}.bar i{display:block;height:10px;border-radius:6px;background:var(--accent)}
+.trend{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mcol{display:grid;justify-items:center;gap:2px;font-size:11.5px;color:var(--soft)}.mb{height:110px;display:flex;align-items:flex-end;gap:3px}.mb i{width:12px;border-radius:4px 4px 0 0;min-height:2px}
+.b1{background:var(--accent)}.b2{background:#C8A97A}.legend{display:flex;gap:14px;font-size:12.5px;color:var(--soft);margin:8px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+#statsView h4,#crmView h4{margin:16px 0 8px}
+
 @media (min-width:720px){.item{grid-template-columns:auto 1fr auto}.acts{grid-column:3;grid-row:1/span 3;margin:0;align-self:center}}
 </style>
 </head>
@@ -110,7 +138,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     <div class="ttl"><span id="salonName"></span><span class="test" id="testTag" hidden>DEMO</span><small data-t="reception"></small></div>
     <div style="display:flex;gap:6px"><button class="hbtn" id="lang2" type="button"></button><button class="hbtn" id="out" type="button" data-t="signout"></button></div>
   </div></header>
-  <div class="wrap">
+  <div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div>
+  <div class="wrap" id="crmView" hidden></div>
+  <div class="wrap" id="statsView" hidden></div>
+  <div class="wrap" id="dayView">
     <div class="nav">
       <button class="ib" id="prev" type="button" aria-label="previous day">‹</button>
       <div class="d"><span id="dayName"></span><small id="dayDate"></small></div>
@@ -135,6 +166,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
 <script src="salon.js"></script>
 <script src="api.js"></script>
+<script src="xlsx.js"></script>
+<script src="crm.js"></script>
 <script>
 const S = window.SALON, $ = id => document.getElementById(id);
 const T = {
@@ -161,9 +194,11 @@ const T = {
   blockT:'Block time',blockP:'For a break or absence. Customers cannot book blocked time.',from:'From',to:'To',allPros:'All specialists',blockedOk:'Time blocked',blockFail:'Nothing was blocked because appointments are in that time. Move or cancel them first:',
   need:'Please fill in the required fields',netErr:'Connection problem. Please try again.',forbidden:'Session ended. Please sign in again.',notQual:'This specialist does not do this service.',min:'min'}
 };
+Object.assign(T.ar, CRM_T.ar); Object.assign(T.en, CRM_T.en);
 let L = 'ar';
 try { L = localStorage.getItem('omx-rlang') || 'ar'; } catch (e) {}
-const st = { day: KT.today(), pro: 'all', items: [], showX: false };
+const st = { day: KT.today(), pro: 'all', items: [], showX: false, role: null, tab: 'day' };
+try { st.tab = sessionStorage.getItem('omx-rtab') || 'day'; } catch (e) {}
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t = k => T[L][k];
 const proBy = id => S.specialists.find(p => p.id === id), svcBy = id => S.services.find(s => s.id === id);
@@ -176,7 +211,7 @@ function lang() {
   $('lang1').textContent = $('lang2').textContent = t('lang');
   document.title = `${L === 'ar' ? 'الاستقبال' : 'Reception'} · ${S.name[L]}`;
 }
-function toggleLang() { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('omx-rlang', L); } catch (e) {} lang(); if (!$('appView').hidden) draw(); }
+function toggleLang() { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('omx-rlang', L); } catch (e) {} lang(); if (!$('appView').hidden) { draw(); CRM.redraw(); } }
 $('lang1').onclick = $('lang2').onclick = toggleLang;
 function toast(msg) { $('toastT').textContent = msg; $('toast').hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => $('toast').hidden = true, 3500); }
 
@@ -186,20 +221,20 @@ async function boot() {
   if (!API.session()) return showLogin();
   const c = await API.staff.check();
   if (!c.ok) { API.signOut(); return showLogin(c.error === 'network' ? t('netErr') : null); }
-  showApp();
+  st.role = c.role; showApp();
 }
 function showLogin(err) { $('appView').hidden = true; $('loginView').hidden = false; $('loginErr').hidden = !err; if (err) $('loginErr').textContent = err; }
 $('loginForm').onsubmit = async e => {
   e.preventDefault(); $('loginBtn').disabled = true; $('loginBtn').textContent = t('signingIn'); $('loginErr').hidden = true;
   try { await API.signIn($('em').value.trim(), $('pw').value); const c = await API.staff.check();
-    if (!c.ok) { API.signOut(); showLogin(t('notStaff')); } else { $('pw').value = ''; showApp(); } }
+    if (!c.ok) { API.signOut(); showLogin(t('notStaff')); } else { st.role = c.role; $('pw').value = ''; showApp(); } }
   catch (er) { showLogin(t('badLogin')); }
   $('loginBtn').disabled = false; $('loginBtn').textContent = t('signin');
 };
 $('out').onclick = () => { API.signOut(); st.items = []; $('list').innerHTML = ''; showLogin(); };
 
 // ── day view ──
-function showApp() { $('loginView').hidden = true; $('appView').hidden = false; $('salonName').textContent = S.name[L]; draw(); load(); }
+function showApp() { $('loginView').hidden = true; $('appView').hidden = false; $('salonName').textContent = S.name[L]; draw(); load(); CRM.setTab(st.tab || 'day'); }
 async function load() {
   const r = await API.staff.list(st.day, st.day);
   if (!r.ok) { if (r.error === 'forbidden') { API.signOut(); return showLogin(t('forbidden')); } toast(t('netErr')); return; }
@@ -212,8 +247,8 @@ function draw() {
   $('pick').value = st.day; $('showX').checked = st.showX;
   $('pros').innerHTML = [`<button class="pill" type="button" data-pro="all" aria-pressed="${st.pro === 'all'}">${t('all')}</button>`]
     .concat(S.specialists.map(p => `<button class="pill" type="button" data-pro="${p.id}" aria-pressed="${st.pro === p.id}">${esc(nm(p))}</button>`)).join('');
-  const items = st.items.filter(i => (st.pro === 'all' || i.specialist === st.pro) && (st.showX || i.status === 'confirmed'));
-  const appts = items.filter(i => i.kind === 'appointment' && i.status === 'confirmed').length;
+  const items = st.items.filter(i => (st.pro === 'all' || i.specialist === st.pro) && (st.showX || i.status !== 'cancelled'));
+  const appts = items.filter(i => i.kind === 'appointment' && i.status !== 'cancelled').length;
   $('count').textContent = appts === 0 ? t('n0') : appts === 1 ? t('n1') : t('n').replace('{n}', appts);
   $('updated').textContent = st.loadedAt ? t('updated').replace('{t}', st.loadedAt.toLocaleTimeString(L === 'ar' ? 'ar-KW-u-nu-latn' : 'en-GB', { timeZone: S.tz, hour: '2-digit', minute: '2-digit' })) : '';
   $('list').innerHTML = items.length ? items.map(card).join('') : `<div class="empty">${t('empty')}</div>`;
@@ -224,10 +259,15 @@ function card(i) {
   if (blk) return `<div class="item block ${x ? 'cancelled' : ''}">${time}<b>${t('blocked')}</b>
     <div class="row"><span class="tag">${esc(nm(p))}</span>${i.note ? `<span>${esc(i.note)}</span>` : ''}${x ? `<span class="tag">${t('cancelled')}</span>` : ''}</div><div></div>
     ${x ? '' : `<div class="acts"><button class="sm" type="button" data-act="cancel" data-id="${i.id}">${t('unblock')}</button></div>`}</div>`;
-  return `<div class="item ${x ? 'cancelled' : ''}">${time}<b>${esc(i.name || '')}</b>
-    <div class="row"><span>${esc(nm(s) || i.service)}</span><span class="tag">${esc(nm(p))}</span><span class="tag ${i.channel}">${t(i.channel)}</span>${x ? `<span class="tag">${t('cancelled')}</span>` : ''}</div>
+  const stt = i.status || 'confirmed', past = i.start.slice(0, 16) <= `${KT.today()}T${KT.nowHM()}`;
+  const nameEl = i.customer_id ? `<button class="namebtn" type="button" data-cust="${i.customer_id}">${esc(i.name || '')}</button>` : `<b>${esc(i.name || '')}</b>`;
+  const acts = x ? '' : stt === 'pending' ? `<button class="sm ok" type="button" data-st="confirmed" data-id="${i.id}">${t('confirmB')}</button>`
+    : stt === 'confirmed' && past ? `<button class="sm ok" type="button" data-st="completed" data-id="${i.id}">${t('doneB')}</button><button class="sm bad" type="button" data-st="no_show" data-id="${i.id}">${t('noShowB')}</button>` : '';
+  const live = stt === 'pending' || stt === 'confirmed';
+  return `<div class="item ${x ? 'cancelled' : ''}">${time}${nameEl}
+    <div class="row"><span>${esc(nm(s) || i.service)}</span><span class="tag">${esc(nm(p))}</span><span class="tag ${i.channel}">${t(i.channel)}</span><span class="tag st-${stt}">${t('st_' + stt)}</span>${i.amount_paid != null ? `<span>${Number(i.amount_paid).toFixed(3)}</span>` : ''}</div>
     <div class="row">${i.phone ? `<a class="phone" href="tel:+${esc(i.phone.replace(/^\+/, ''))}">+${esc(i.phone.replace(/^\+/, ''))}</a>` : ''}<span class="ref">${esc(i.ref)}</span>${i.note ? `<span>· ${esc(i.note)}</span>` : ''}</div>
-    ${x ? '' : `<div class="acts"><button class="sm" type="button" data-act="move" data-id="${i.id}">${t('move')}</button><button class="sm bad" type="button" data-act="cancel" data-id="${i.id}">${t('cancel')}</button></div>`}</div>`;
+    ${x || !(live || acts) ? '' : `<div class="acts">${acts}${live ? `<button class="sm" type="button" data-act="move" data-id="${i.id}">${t('move')}</button><button class="sm bad" type="button" data-act="cancel" data-id="${i.id}">${t('cancel')}</button>` : ''}</div>`}</div>`;
 }
 document.body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
