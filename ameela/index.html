@@ -113,6 +113,7 @@ h2{font:600 20px/1.3 var(--ar-d);margin:0}
 
 .info{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px;color:var(--soft)}
 .info b{display:block;color:var(--ink);font-size:14px}
+.maplink{display:inline-block;margin-top:6px;color:var(--accent);font-weight:700;text-decoration:none}
 footer{color:var(--soft);font-size:12px;padding-block:28px 8px;text-align:center}
 
 .bar{position:fixed;inset:auto 0 0 0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -243,7 +244,7 @@ const T = {
   waT:'طلبج جاهز', waP:'يتأكد موعدج بعد رد الصالون. هذي الرسالة اللي بتوصلهم:', waGo:'افتحي واتساب وأرسلي', back:'رجوع',
   hello:'مرحبا {n}، أبي أحجز موعد:', who:'الاسم', tel:'الرقم', anyW:'أي مختصة',
   mine:'عندج موعد محجوز', mineX:'انلغى موعدج', newB:'حجز جديد',
-  hours:'الدوام', hoursV:'السبت–الخميس ١٠ص–١٠م · الجمعة ٢–١٠م', where:'الموقع', reviews:'تقييم على قوقل',
+  hours:'الدوام', where:'الموقع', map:'افتحي الموقع بالخريطة', reviews:'تقييم على قوقل',
   ribbon:'نسخة تجريبية من OMEGA MX · الخدمات والأسعار والأسماء أمثلة لين توصلنا بياناتكم · الحجوزات هني تجريبية',
   foot:'صفحة الحجز من OMEGA MX'},
  en: {lang:'العربية', h1:'Book your visit from your phone', lead:'Pick a service, a specialist and a time, and confirm straight away.',
@@ -259,7 +260,7 @@ const T = {
   waT:'Your request is ready', waP:'Your appointment is confirmed once the salon replies. This is the message they will get:', waGo:'Open WhatsApp and send', back:'Back',
   hello:'Hello {n}, I would like to book:', who:'Name', tel:'Mobile', anyW:'Any specialist',
   mine:'You have a booking', mineX:'Your booking was cancelled', newB:'New booking',
-  hours:'Hours', hoursV:'Sat–Thu 10am–10pm · Fri 2–10pm', where:'Location', reviews:'Google reviews',
+  hours:'Hours', where:'Location', map:'Open in Google Maps', reviews:'Google reviews',
   ribbon:'OMEGA MX preview · services, prices and names are examples until we receive yours · bookings here are test bookings',
   foot:'Booking page by OMEGA MX'}
 };
@@ -295,7 +296,7 @@ function render() {
   $('ribbon').textContent = t.ribbon; $('nm').placeholder = t.nmPh; $('ph').placeholder = t.phPh;
   $('confirm').textContent = busy ? t.confirming : t.confirm;
   $('chips').innerHTML = `<span class="chip"><b>${S.rating.value} ★</b> ${S.rating.count} ${t.reviews}</span><span class="chip">${esc(S.area[L])}</span>`;
-  $('info').innerHTML = `<div><b>${t.hours}</b>${t.hoursV}</div><div><b>${t.where}</b>${esc(S.area[L])}</div>`;
+  $('info').innerHTML = `<div><b>${t.hours}</b>${hoursText()}</div><div><b>${t.where}</b>${esc((S.address || S.area)[L])}${S.map ? `<br><a class="maplink" href="${esc(S.map)}" target="_blank" rel="noopener">${t.map} ↗</a>` : ''}</div>`;
   $('foot').textContent = t.foot;
 
   const cats = S.categories.filter(c => S.services.some(s => s.cat === c.id));
@@ -313,6 +314,15 @@ function render() {
   $('days').innerHTML = days.map((iso, i) => { const f = dayLabel(iso, i), open = opensOn(iso);
     return `<button class="day" type="button" ${open ? '' : 'disabled'} aria-pressed="${st.day === iso}" data-day="${iso}"><small>${f.w}</small><b>${f.n}</b><small>${open ? f.m : t.closed}</small></button>`; }).join('');
   renderSlots(); summary();
+}
+
+// Opening hours as one line, e.g. "Mon–Sat 10am–8pm · Sun closed" (week shown from Monday).
+function hoursText() {
+  const order = [1, 2, 3, 4, 5, 6, 0], key = d => (S.hours[d] || []).join('-'), groups = [];
+  order.forEach(d => { const g = groups[groups.length - 1]; if (g && g.k === key(d)) g.to = d; else groups.push({ k: key(d), from: d, to: d }); });
+  const dn = d => new Date(Date.UTC(2026, 0, 4 + d)).toLocaleDateString(L === 'ar' ? 'ar-KW' : 'en-GB', { weekday: L === 'ar' ? 'long' : 'short', timeZone: 'UTC' });
+  const sh = t => KT.hm(t, L).replace(':00', '');
+  return groups.map(g => `${dn(g.from)}${g.to !== g.from ? '–' + dn(g.to) : ''} ${g.k ? S.hours[g.from].map(sh).join('–') : T[L].closed}`).join(' · ');
 }
 
 function renderSlots() {
