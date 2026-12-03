@@ -7,7 +7,7 @@
 <meta name="description" content="نموذج حجز صالون من OMEGA MX: الزبونة تحجز من تلفونها والموعد يوصل الاستقبال على طول. صالون وهمي للعرض.">
 <meta property="og:title" content="OMEGA MX Booking · demo">
 <meta property="og:description" content="Salon booking demo: customers book from their phone, the appointment lands in reception instantly. Fictional salon.">
-<meta name="theme-color" content="#10100F">
+<meta name="theme-color" content="#EFE7DA">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,22 +30,22 @@ button,input{font:inherit;color:inherit}
 .ribbon{background:#F3E6C9;color:#6B4E16;font-size:12.5px;text-align:center;padding:7px max(16px,env(safe-area-inset-left,0px));line-height:1.45}
 .ribbon[hidden]{display:none}
 
-.hero{background:linear-gradient(160deg,var(--deep) 0%,#2a211d 100%);color:#F7EFE8;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero{background:linear-gradient(160deg,var(--hero1,#EADDCB) 0%,var(--hero2,#DDCBB3) 100%);color:var(--ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
 .hero .wrap{padding-block:18px 30px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .mark{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:50%;background:var(--logobg,#F7EFE8);box-shadow:0 0 0 1px rgba(247,239,232,.35);color:var(--deep);display:grid;place-items:center;font:600 22px var(--en-d);overflow:hidden;flex:0 0 auto}
+.logo{width:54px;height:54px;border-radius:50%;background:var(--logobg,var(--paper));box-shadow:0 0 0 1px var(--line);color:var(--deep);display:grid;place-items:center;font:600 22px var(--en-d);overflow:hidden;flex:0 0 auto}
 .logo img{width:100%;height:100%;object-fit:cover}
 .brand{font:600 21px/1.1 var(--ar-d)}
-.brand small{display:block;font:500 11.5px/1.4 var(--en-b);letter-spacing:.18em;text-transform:uppercase;color:#D9C6B5;margin-top:3px}
+.brand small{display:block;font:500 11.5px/1.4 var(--en-b);letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:3px}
 [lang=en] .brand{font:600 25px/1 var(--en-d);letter-spacing:.02em}
-.lang{background:transparent;border:1px solid rgba(247,239,232,.4);color:#F7EFE8;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+.lang{background:rgba(254,248,243,.6);border:1px solid rgba(59,46,34,.25);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
 h1{font:700 clamp(30px,8vw,46px)/1.2 var(--ar-d);margin:28px 0 8px;text-wrap:balance}
 [lang=en] h1{font:600 clamp(34px,9vw,54px)/1.05 var(--en-d)}
-.lead{color:#E3D4C7;margin:0;max-width:38ch}
+.lead{color:var(--ink);opacity:.8;margin:0;max-width:38ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{border:1px solid rgba(247,239,232,.22);border-radius:999px;padding:5px 12px;font-size:13px;color:#EFE3D8}
-.chip b{color:var(--gold);font-weight:600}
+.chip{border:1px solid rgba(59,46,34,.2);background:rgba(254,248,243,.5);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink)}
+.chip b{color:var(--accent);font-weight:600}
 
 main{padding-top:8px}
 section{padding-block:22px 2px}
@@ -117,8 +117,9 @@ h2{font:600 20px/1.3 var(--ar-d);margin:0}
 .mine small{color:var(--soft)}
 .linkbtn{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:8px 0}
 
-.info{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px;color:var(--soft)}
+.info{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;font-size:13.5px;color:var(--soft)}
 .info b{display:block;color:var(--ink);font-size:14px}
+.info a{white-space:nowrap}
 .maplink{display:inline-block;margin-top:6px;color:var(--accent);font-weight:700;text-decoration:none}
 footer{color:var(--soft);font-size:12px;padding-block:28px 8px;text-align:center}
 
@@ -234,15 +235,15 @@ footer{color:var(--soft);font-size:12px;padding-block:28px 8px;text-align:center
   </div>
 </div>
 
-<script src="salon.js"></script>
-<script src="api.js"></script>
+<script src="salon.js?v=20261203e"></script>
+<script src="api.js?v=20261203e"></script>
 <script>
 const S = window.SALON, $ = id => document.getElementById(id);
 const T = {
  ar: {lang:'English', h1:'احجزي موعدج من تلفونج', lead:'اختاري الخدمة والمختصة والوقت، وأكدي حجزج على طول.',
   s1:'اختاري الخدمة', s2:'اختاري المختصة', s3:'اختاري اليوم والوقت', s4:'بياناتج',
-  any:'أي مختصة متاحة', anyS:'أقرب موعد', nm:'الاسم', ph:'رقم التلفون', phPh:'مثال: 5xxxxxxx', nmPh:'مثال: نوره',
-  confirm:'تأكيد الحجز', confirming:'لحظة، نثبّت موعدج…', wa:'طلب موعد عبر واتساب', mkt:'أبي أوصلني عروض الصالون على واتساب (اختياري، وأقدر ألغيها أي وقت)', privacy:'نحفظ اسمج ورقمج عشان ننظّم مواعيدج بس.', waSaving:'لحظة، نحفظ طلبج…', minePend:'طلبج محفوظ، بانتظار تأكيد الصالون', actNote:'«تأكيد الحجز» يثبّت موعدج الحين. طلب الواتساب يحجز الوقت مبدئياً ويتأكد بعد رد الصالون.',
+  any:'أي مختصة متاحة', anyS:'أقرب موعد', nm:'الاسم', ph:'رقم التلفون', phPh:'مثال: 51234567', nmPh:'مثال: نوره',
+  confirm:'تأكيد الحجز', confirming:'لحظة، نثبّت موعدج…', wa:'طلب موعد عبر واتساب', mkt:'أبي توصلني عروض الصالون على واتساب (اختياري، وأقدر ألغيها أي وقت)', privacy:'نحفظ اسمج ورقمج عشان ننظّم مواعيدج بس.', waSaving:'لحظة، نحفظ طلبج…', minePend:'طلبج محفوظ، بانتظار تأكيد الصالون', actNote:'«تأكيد الحجز» يثبّت موعدج الحين. طلب الواتساب يحجز الوقت مبدئياً ويتأكد بعد رد الصالون.',
   morning:'الصبح', afternoon:'العصر', evening:'المسا', today:'اليوم', tomorrow:'باچر', min:'دقيقة', kwd:'د.ك',
   loading:'نشيّك المواعيد…', none:'ما فيه مواعيد فاضية بهاليوم. جربي يوم ثاني.', closed:'مسكّر',
   pickSvc:'اختاري خدمة', pickTime:'اختاري الوقت', fill:'اكتبي اسمج ورقمج', ready:'جاهزة للتأكيد', go:'كمّلي', goBook:'تأكيد',
@@ -253,7 +254,7 @@ const T = {
   hello:'مرحبا {n}، أبي أحجز موعد:', who:'الاسم', tel:'الرقم', anyW:'أي مختصة',
   mine:'عندج موعد محجوز', mineX:'انلغى موعدج', newB:'حجز جديد',
   hours:'الدوام', where:'الموقع', map:'افتحي الموقع بالخريطة', reviews:'تقييم على قوقل',
-  ribbon:'نموذج من OMEGA MX · صالون وهمي للعرض · جربي الحجز، كل الحجوزات تجريبية',
+  ribbon:'نسخة تجريبية من OMEGA MX · الخدمات والأسعار والأسماء أمثلة لين توصلنا بياناتكم · الحجوزات هني تجريبية',
   foot:'صفحة الحجز من OMEGA MX'},
  en: {lang:'العربية', h1:'Book your visit from your phone', lead:'Pick a service, a specialist and a time, and confirm straight away.',
   s1:'Choose a service', s2:'Choose a specialist', s3:'Pick a day and time', s4:'Your details',
@@ -269,7 +270,7 @@ const T = {
   hello:'Hello {n}, I would like to book:', who:'Name', tel:'Mobile', anyW:'Any specialist',
   mine:'You have a booking', mineX:'Your booking was cancelled', newB:'New booking',
   hours:'Hours', where:'Location', map:'Open in Google Maps', reviews:'Google reviews',
-  ribbon:'OMEGA MX demo · fictional salon · try booking, all bookings are test bookings',
+  ribbon:'OMEGA MX preview · services, prices and names are examples until we receive yours · bookings here are test bookings',
   foot:'Booking page by OMEGA MX'}
 };
 let L = 'ar';
@@ -292,6 +293,7 @@ const slotKey = () => `${st.svc}|${st.pro}|${st.day}`;
 function applyBrand() {
   const c = S.colors, R = document.documentElement.style;
   Object.entries(c).forEach(([k, v]) => R.setProperty('--' + k, v));
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = c.hero1 || c.deep;
   $('logo').innerHTML = S.logo ? `<img src="${esc(S.logo)}" alt="">` : esc(S.name.en.replace(/^By\s+/i, '').charAt(0));
   $('ribbon').hidden = !S.sample;
 }
@@ -301,10 +303,10 @@ function render() {
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
   document.title = `${S.name[L]} · ${L === 'ar' ? 'احجزي موعدج' : 'Book an appointment'}`;
   $('lang').textContent = t.lang; $('brand').textContent = S.name[L]; $('brandSub').textContent = S.tagline[L];
-  $('ribbon').textContent = t.ribbon; $('nm').placeholder = t.nmPh; $('ph').placeholder = t.phPh;
+  $('ribbon').textContent = (S.ribbon && S.ribbon[L]) || t.ribbon; $('nm').placeholder = t.nmPh; $('ph').placeholder = t.phPh;
   $('confirm').textContent = busy ? t.confirming : t.confirm;
   $('chips').innerHTML = (S.rating ? `<span class="chip"><b>${S.rating.value} ★</b> ${S.rating.count} ${t.reviews}</span>` : '') + `<span class="chip">${esc(S.area[L])}</span>`;
-  $('info').innerHTML = `<div><b>${t.hours}</b>${hoursText()}</div><div><b>${t.where}</b>${esc((S.address || S.area)[L])}${S.map ? `<br><a class="maplink" href="${esc(S.map)}" target="_blank" rel="noopener">${t.map} ↗</a>` : ''}</div>`;
+  $('info').innerHTML = `<div><b>${t.hours}</b>${hoursText()}</div><div><b>${t.where}</b>${esc((S.address || S.area)[L])}${S.map ? `<br><a class="maplink" href="${esc(S.map)}" target="_blank" rel="noopener">${t.map} ↗</a>` : ''}</div><div><b>${L === 'ar' ? 'تواصل' : 'Contact'}</b>${S.whatsapp ? `<a class="maplink" href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener" dir="ltr">WhatsApp +${esc(S.whatsapp.slice(0, 3))} ${esc(S.whatsapp.slice(3, 7))} ${esc(S.whatsapp.slice(7))}</a>` : ''}${S.instagram ? `<br><a class="maplink" href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram @${esc(S.instagram.replace(/\/$/, '').split('/').pop())} ↗</a>` : ''}${S.tiktok ? `<br><a class="maplink" href="${esc(S.tiktok)}" target="_blank" rel="noopener">TikTok @${esc(S.tiktok.split('@').pop())} ↗</a>` : ''}${S.email ? `<br><span dir="ltr">${esc(S.email)}</span>` : ''}${S.licence ? `<br><small>${L === 'ar' ? 'رقم الترخيص' : 'Licence no.'} ${esc(S.licence)}</small>` : ''}</div>`;
   $('foot').textContent = t.foot;
 
   const cats = S.categories.filter(c => S.services.some(s => s.cat === c.id));

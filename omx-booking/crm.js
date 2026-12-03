@@ -82,7 +82,8 @@ const CRM = (() => {
     $('ccount').textContent = t('nCust').replace('{n}', c.total);
     $('clist').innerHTML = c.items.length ? c.items.map(row).join('') : `<div class="empty">${t('noCust')}</div>`;
     $('cmore').hidden = c.items.length >= c.total; $('cmore').textContent = t('more');
-    $('exBox').innerHTML = isAdmin() ? exportBox() : '';
+    // keep the export panel (and its open/closed state) when the list refreshes
+    if (!isAdmin()) $('exBox').innerHTML = ''; else if (!$('exs') || $('exBox').dataset.lang !== L) { $('exBox').innerHTML = exportBox(); $('exBox').dataset.lang = L; }
   }
   function row(x) {
     const ret = x.total >= 2;
