@@ -100,6 +100,9 @@ h2{font:600 20px/1.3 var(--ar-d);margin:0}
 .wa{background:transparent;color:var(--wa);border:1.5px solid var(--wa)}
 .wa:disabled{color:#9BB7A6;border-color:#C8D9CF;cursor:not-allowed}
 .note{font-size:13px;color:var(--soft);text-align:center;margin:2px 0 0}
+.optin{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink);cursor:pointer;line-height:1.5}
+.optin input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
+.privacy{font-size:12.5px;color:var(--soft);margin:0}
 .notice{border-radius:var(--r);padding:14px 16px;margin-top:14px;font-size:14.5px}
 .notice.warn{background:var(--warnbg);color:var(--warn)}
 .notice .slots{margin-top:10px}
@@ -183,6 +186,8 @@ footer{color:var(--soft);font-size:12px;padding-block:28px 8px;text-align:center
     <div class="form">
       <div class="field"><label for="nm" data-t="nm"></label><input id="nm" autocomplete="name" maxlength="60"><div class="err" id="nmErr" hidden></div></div>
       <div class="field"><label for="ph" data-t="ph"></label><input id="ph" class="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"><div class="err" id="phErr" hidden></div></div>
+      <label class="optin"><input type="checkbox" id="mkt"> <span data-t="mkt"></span></label>
+      <p class="privacy" data-t="privacy"></p>
     </div>
     <div class="actions two">
       <button class="btn primary" id="confirm" type="button" disabled></button>
@@ -234,7 +239,7 @@ const T = {
  ar: {lang:'English', h1:'احجزي موعدج من تلفونج', lead:'اختاري الخدمة والمختصة والوقت، وأكدي حجزج على طول.',
   s1:'اختاري الخدمة', s2:'اختاري المختصة', s3:'اختاري اليوم والوقت', s4:'بياناتج',
   any:'أي مختصة متاحة', anyS:'أقرب موعد', nm:'الاسم', ph:'رقم التلفون', phPh:'مثال: 5xxxxxxx', nmPh:'مثال: نوره',
-  confirm:'تأكيد الحجز', confirming:'لحظة، نثبّت موعدج…', wa:'طلب موعد عبر واتساب', actNote:'«تأكيد الحجز» يثبّت موعدج الحين. طلب الواتساب يتأكد بعد رد الصالون.',
+  confirm:'تأكيد الحجز', confirming:'لحظة، نثبّت موعدج…', wa:'طلب موعد عبر واتساب', mkt:'أبي أوصلني عروض الصالون على واتساب (اختياري، وأقدر ألغيها أي وقت)', privacy:'نحفظ اسمج ورقمج عشان ننظّم مواعيدج بس.', waSaving:'لحظة، نحفظ طلبج…', minePend:'طلبج محفوظ، بانتظار تأكيد الصالون', actNote:'«تأكيد الحجز» يثبّت موعدج الحين. طلب الواتساب يحجز الوقت مبدئياً ويتأكد بعد رد الصالون.',
   morning:'الصبح', afternoon:'العصر', evening:'المسا', today:'اليوم', tomorrow:'باچر', min:'دقيقة', kwd:'د.ك',
   loading:'نشيّك المواعيد…', none:'ما فيه مواعيد فاضية بهاليوم. جربي يوم ثاني.', closed:'مسكّر',
   pickSvc:'اختاري خدمة', pickTime:'اختاري الوقت', fill:'اكتبي اسمج ورقمج', ready:'جاهزة للتأكيد', go:'كمّلي', goBook:'تأكيد',
@@ -250,7 +255,7 @@ const T = {
  en: {lang:'العربية', h1:'Book your visit from your phone', lead:'Pick a service, a specialist and a time, and confirm straight away.',
   s1:'Choose a service', s2:'Choose a specialist', s3:'Pick a day and time', s4:'Your details',
   any:'Any available specialist', anyS:'Earliest time', nm:'Name', ph:'Mobile number', phPh:'e.g. 5xxxxxxx', nmPh:'e.g. Noura',
-  confirm:'Confirm booking', confirming:'Saving your appointment…', wa:'Request on WhatsApp', actNote:'“Confirm booking” secures your time now. A WhatsApp request is confirmed once the salon replies.',
+  confirm:'Confirm booking', confirming:'Saving your appointment…', wa:'Request on WhatsApp', mkt:'Send me salon offers on WhatsApp (optional, you can stop any time)', privacy:'We keep your name and number only to manage your appointments.', waSaving:'Saving your request…', minePend:'Request saved, waiting for the salon to confirm', actNote:'“Confirm booking” secures your time now. A WhatsApp request holds the time and is confirmed once the salon replies.',
   morning:'Morning', afternoon:'Afternoon', evening:'Evening', today:'Today', tomorrow:'Tomorrow', min:'min', kwd:'KWD',
   loading:'Checking times…', none:'No free times on this day. Try another day.', closed:'Closed',
   pickSvc:'Choose a service', pickTime:'Choose a time', fill:'Add your name and number', ready:'Ready to confirm', go:'Next', goBook:'Confirm',
@@ -362,7 +367,7 @@ function summary() {
   const ready = can && $('nm').value.trim() && phoneOk();
   $('next').textContent = ready ? t.goBook : t.go;
   $('confirm').disabled = !can || busy;
-  $('waBtn').disabled = !can;
+  $('waBtn').disabled = !can || busy;
 }
 
 function firstOpenDay() { return days.find(opensOn) || days[0]; }
@@ -377,7 +382,7 @@ document.body.addEventListener('click', e => {
   if (b.dataset.slot) { st.slot = b.dataset.slot; hideNotices(); renderSlots(); summary(); return; }
 });
 function hideNotices() { $('taken').hidden = true; $('err').hidden = true; }
-$('lang').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; render(); if (!$('okSheet').hidden) showOk(lastOk); if (!$('waSheet').hidden) openWa(); renderMine(); };
+$('lang').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; render(); if (!$('okSheet').hidden) showOk(lastOk); if (!$('waSheet').hidden && lastWa) openWa(lastWa); renderMine(); };
 ['nm', 'ph'].forEach(id => $(id).addEventListener('input', () => { $(id + 'Err').hidden = true; summary(); }));
 $('next').onclick = () => {
   if (!svc()) return scrollTo('secSvc');
@@ -394,25 +399,30 @@ const store = { get: (k, s) => { try { return JSON.parse((s ? sessionStorage : l
                 set: (k, v, s) => { try { (s ? sessionStorage : localStorage).setItem(k, JSON.stringify(v)); } catch (e) {} },
                 del: (k, s) => { try { (s ? sessionStorage : localStorage).removeItem(k); } catch (e) {} } };
 
-$('confirm').onclick = async () => {
+// One path for both buttons: the server checks the time, saves the customer and the booking,
+// and returns a reference. Only then does the page show the result or open WhatsApp.
+async function submit(via) {
   if (busy) return;
   hideNotices();
   const name = $('nm').value.trim();
   $('nmErr').hidden = !!name; $('nmErr').textContent = T[L].errName;
   $('phErr').hidden = phoneOk(); $('phErr').textContent = T[L].errPhone;
-  if (!name || !phoneOk()) { (!name ? $('nm') : $('ph')).focus(); return; }
-  const body = { service: st.svc, specialist: st.pro, start: st.slot, name, phone: phoneDigits() };
+  if (!name || !phoneOk()) { scrollTo('secMe'); (!name ? $('nm') : $('ph')).focus(); return; }
+  const body = { service: st.svc, specialist: st.pro, start: st.slot, name, phone: phoneDigits(), via, marketing: $('mkt').checked };
   const sig = JSON.stringify(body);
   let pend = store.get(PKEY, true);
   if (!pend || pend.sig !== sig) { pend = { sig, idem: API.uuid() }; store.set(PKEY, pend, true); }
-  busy = true; $('confirm').disabled = true; $('confirm').textContent = T[L].confirming;
+  const btn = via === 'whatsapp' ? $('waBtn') : $('confirm'), label = btn.innerHTML;
+  busy = true; $('confirm').disabled = $('waBtn').disabled = true;
+  if (via === 'online') btn.textContent = T[L].confirming; else btn.querySelector('span').textContent = T[L].waSaving;
   const r = await API.book({ ...body, idem: pend.idem });
-  busy = false; $('confirm').textContent = T[L].confirm; summary();
+  busy = false; btn.innerHTML = label; if (via === 'online') btn.textContent = T[L].confirm; else btn.querySelector('span').textContent = T[L].wa; summary();
   if (r.ok) {
     store.del(PKEY, true);
-    const mine = { idem: pend.idem, ref: r.ref, service: r.service, specialist: r.specialist, start: r.start, end: r.end };
-    store.set(MKEY, mine); st.slot = null;
-    showOk(mine); loadSlots(); renderMine(); return;
+    const mine = { idem: pend.idem, ref: r.ref, service: r.service, specialist: r.specialist, start: r.start, end: r.end, status: r.status };
+    store.set(MKEY, mine);
+    if (via === 'whatsapp') openWa(mine); else showOk(mine);
+    st.slot = null; loadSlots(); renderMine(); return;
   }
   if (r.error === 'taken') {
     store.del(PKEY, true); st.slot = null;
@@ -422,7 +432,8 @@ $('confirm').onclick = async () => {
     $('taken').scrollIntoView({ block: 'center' }); return;
   }
   $('err').textContent = r.error === 'network' || r.error === 'server' ? T[L].errNet : T[L].errGen; $('err').hidden = false;
-};
+}
+$('confirm').onclick = () => submit('online');
 
 function rowsFor(m) {
   const t = T[L], s = S.services.find(x => x.id === m.service), p = proBy(m.specialist);
@@ -438,21 +449,22 @@ async function renderMine(check) {
   if (!m || m.end.slice(0, 16) < `${KT.today()}T${KT.nowHM()}`) { $('mine').hidden = true; return; }
   if (check) { const r = await API.status(m.idem); if (r && r.ok) { m.status = r.status; m.start = r.start; m.end = r.end; m.specialist = r.specialist; store.set(MKEY, m); } }
   const s = S.services.find(x => x.id === m.service), t = T[L];
-  $('mine').innerHTML = `<div><b>${m.status === 'cancelled' ? t.mineX : t.mine}</b><small>${esc(s ? s[L] : '')} · ${longDay(m.start.slice(0, 10))} · ${KT.hm(m.start.slice(11), L)} · <span class="ref">${esc(m.ref)}</span></small></div>
+  $('mine').innerHTML = `<div><b>${m.status === 'cancelled' ? t.mineX : m.status === 'pending' ? t.minePend : t.mine}</b><small>${esc(s ? s[L] : '')} · ${longDay(m.start.slice(0, 10))} · ${KT.hm(m.start.slice(11), L)} · <span class="ref">${esc(m.ref)}</span></small></div>
     <button class="linkbtn" type="button" id="mineOpen">${m.status === 'cancelled' ? t.newB : t.ref + ' ›'}</button>`;
   $('mine').hidden = false;
   $('mineOpen').onclick = () => m.status === 'cancelled' ? (store.del(MKEY), $('mine').hidden = true) : showOk(m);
 }
 
-// ── WhatsApp request (does not hold the time) ──
-function waText() {
-  const t = T[L], s = svc(), p = st.pro === 'any' ? null : proBy(st.pro), nm = $('nm').value.trim(), ph = $('ph').value.trim();
-  const lines = [t.hello.replace('{n}', S.name[L]), `${t.svc}: ${s[L]}`, `${t.pro}: ${p ? p[L] : t.anyW}`, `${t.day}: ${longDay(st.day)}`, `${t.time}: ${KT.hm(st.slot.slice(11), L)}`];
+// ── WhatsApp request: saved first (holds the time as "pending"), then the message opens ──
+function waText(m) {
+  const t = T[L], s = S.services.find(x => x.id === m.service), p = m.specialist ? proBy(m.specialist) : null, nm = $('nm').value.trim(), ph = $('ph').value.trim();
+  const lines = [t.hello.replace('{n}', S.name[L]), `${t.svc}: ${s ? s[L] : m.service}`, `${t.pro}: ${p ? p[L] : t.anyW}`, `${t.day}: ${longDay(m.start.slice(0, 10))}`, `${t.time}: ${KT.hm(m.start.slice(11), L)}`, `${t.ref}: ${m.ref}`];
   if (nm) lines.push(`${t.who}: ${nm}`); if (ph) lines.push(`${t.tel}: ${ph}`);
   return lines.join('\n');
 }
-function openWa() { const m = waText(); $('bubble').textContent = m; $('waGo').href = `https://wa.me/${S.whatsapp || ''}?text=${encodeURIComponent(m)}`; $('waSheet').hidden = false; $('waBack').focus(); }
-$('waBtn').onclick = () => { if (st.slot) openWa(); };
+let lastWa = null;
+function openWa(m) { lastWa = m; const x = waText(m); $('bubble').textContent = x; $('waGo').href = `https://wa.me/${S.whatsapp || ''}?text=${encodeURIComponent(x)}`; $('waSheet').hidden = false; $('waBack').focus(); }
+$('waBtn').onclick = () => { if (st.slot) submit('whatsapp'); };
 $('waBack').onclick = () => { $('waSheet').hidden = true; };
 ['okSheet', 'waSheet'].forEach(id => $(id).addEventListener('click', e => { if (e.target.id === id) $(id).hidden = true; }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('okSheet').hidden = true; $('waSheet').hidden = true; } });

@@ -55,7 +55,18 @@ window.API = (() => {
       add: b => rpc('staff_add', b, true),
       move: b => rpc('staff_move', b, true),
       cancel: id => rpc('staff_cancel', { id }, true),
-      block: b => rpc('staff_block', b, true)
+      block: b => rpc('staff_block', b, true),
+      setStatus: b => rpc('staff_set_status', b, true)
+    },
+    crm: {
+      list: p => rpc('crm_list', p, true),
+      get: id => rpc('crm_get', { id }, true),
+      update: b => rpc('crm_update', b, true),
+      note: b => rpc('crm_note_add', b, true),
+      export: p => rpc('crm_export', p, true),
+      erase: b => rpc('crm_erase', b, true),
+      stats: () => rpc('crm_stats', {}, true),
+      audit: () => rpc('crm_audit', {}, true)
     },
     uuid
   };
